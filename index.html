@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raquel Nails — Catálogo v2.6</title>
+  <style>
+    /* Design tokens iOS/Tumblr: tons bege e rosé suave, cantos squircle e sombras delicadas */
+    :root {
+      --bg: #FAF6F2;
+      --bg-soft: #F3EAE2;
+      --surface: #FFFFFF;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --accent: #C98C88;
+      --accent-dark: #8E5B57;
+      --ink: #3E2F2B;
+      --muted: #7C6A65;
+      --line: rgba(142, 91, 87, 0.14);
+      --rose-grad: linear-gradient(135deg, #E2B8B4 0%, #C98C88 100%);
+      --hero-grad: linear-gradient(135deg, #F8EEE6 0%, #F1DFDC 52%, #E8C9C6 100%);
+      --capsule-grad: linear-gradient(135deg, #F3EAE2 0%, #EBD7D4 100%);
+      --capsule-active-grad: linear-gradient(135deg, #C98C88 0%, #8E5B57 100%);
+      --r-xl: 30px;
+      --r-lg: 24px;
+      --r-md: 18px;
+      --r-pill: 999px;
+      --shadow: 0 14px 32px rgba(62, 47, 43, 0.07);
+      --shadow-soft: 0 8px 20px rgba(142, 91, 87, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 8% 4%, #F4E4E1 0%, transparent 38%),
+        radial-gradient(circle at 92% 10%, #EFE3D7 0%, transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 108px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.admin-open {
+      padding-bottom: 42px;
+    }
+
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    /* Header compacto e responsivo */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 12px 16px;
+      border-radius: var(--r-xl);
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: var(--rose-grad);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-soft);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .status-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      background: var(--bg-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Banner slim centralizado (apenas nas abas das clientes) */
+    .hero {
+      background: var(--hero-grad);
+      border-radius: var(--r-pill);
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 20px rgba(62, 47, 43, 0.05);
+      margin-bottom: 14px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero p {
+      font-size: clamp(0.76rem, 2vw, 0.9rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        border-radius: var(--r-lg);
+        padding: 9px 12px;
+        margin-bottom: 12px;
+      }
+    }
+
+    /* Botões base */
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+      transition: transform 0.14s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--capsule-active-grad);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-soft);
+      white-space: nowrap;
+    }
+
+    .btn-soft {
+      background: var(--bg-soft);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: var(--r-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .btn-danger {
+      background: rgba(142, 91, 87, 0.12);
+      color: var(--accent-dark);
+      padding: 8px 13px;
+      border-radius: var(--r-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid rgba(142, 91, 87, 0.22);
+      white-space: nowrap;
+    }
+
+    /* Barra de busca e filtros */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: var(--r-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pill.active {
+      background: var(--capsule-active-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .search {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      padding: 10px 16px;
+      color: var(--ink);
+      width: 100%;
+      max-width: 340px;
+      outline: none;
+      font-size: 0.86rem;
+      box-shadow: 0 4px 12px rgba(62, 47, 43, 0.04);
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+    }
+
+    /* Grade de cards: 2 colunas no celular, 4 no desktop */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 860px) {
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.94);
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      box-shadow: 0 4px 10px rgba(62, 47, 43, 0.08);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(62, 47, 43, 0.08);
+    }
+
+    .fav-btn.active {
+      background: var(--capsule-active-grad);
+      color: #FFFFFF;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .tag {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .card-foot {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Painéis de abas */
+    .section-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--r-xl);
+      padding: 18px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Banners opcionais de Regras e Cuidados */
+    .info-banner-wrap {
+      margin-top: 14px;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      display: none;
+    }
+
+    .info-banner-wrap.has-img {
+      display: block;
+    }
+
+    .info-banner-wrap img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .guides {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .guide-card {
+      background: linear-gradient(155deg, #FAF6F2 0%, #F3EAE2 100%);
+      border-radius: var(--r-md);
+      padding: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .guide-card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .guide-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    /* Área oculta de gestão */
+    .admin-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .admin-block {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .admin-block h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding-left: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pass-wrap input {
+      padding-right: 46px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-pill);
+      background: var(--bg-soft);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+    }
+
+    /* Botões em formato de cápsula com degradê */
+    .capsule-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    @media (min-width: 720px) {
+      .capsule-nav {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .capsule-btn {
+      background: var(--capsule-grad);
+      color: var(--ink);
+      padding: 11px 14px;
+      border-radius: var(--r-pill);
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(62, 47, 43, 0.05);
+    }
+
+    .capsule-btn.active {
+      background: var(--capsule-active-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .admin-subview {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 16px;
+    }
+
+    .admin-subview.active {
+      display: block;
+    }
+
+    .preview-box {
+      margin-top: 8px;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      border: 1px dashed var(--accent);
+      background: var(--surface);
+      max-width: 320px;
+      display: none;
+    }
+
+    .preview-box.show {
+      display: block;
+    }
+
+    .preview-box img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cat-manage-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .cat-chip-edit {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .cat-remove-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--r-pill);
+      background: rgba(142, 91, 87, 0.14);
+      color: var(--accent-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .admin-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .admin-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .admin-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-item-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .admin-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    /* Dock inferior iOS com 4 abas */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+      padding: 6px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 36px rgba(62, 47, 43, 0.14);
+      z-index: 25;
+      max-width: calc(100vw - 20px);
+    }
+
+    .bottom-nav.hidden {
+      display: none;
+    }
+
+    .nav-btn {
+      padding: 9px 14px;
+      border-radius: var(--r-pill);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active {
+      background: var(--capsule-active-grad);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(142, 91, 87, 0.25);
+    }
+
+    /* Modal de detalhes */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(62, 47, 43, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      width: min(480px, 100%);
+      background: var(--surface);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(62, 47, 43, 0.28);
+    }
+
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-soft);
+    }
+
+    .modal-body {
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Rodapé e gatilho oculto #microGate */
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    #microGate {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      cursor: default;
+    }
+
+    /* Toast de notificações */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 80px;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: var(--r-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      box-shadow: 0 12px 26px rgba(62, 47, 43, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      border: 1px dashed var(--line);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header com logo minimalista de frasco de esmalte ou logo personalizada -->
+    <header>
+      <div class="brand-row">
+        <div class="avatar" id="brandAvatar" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9.5" y="2.5" width="5" height="4.5" rx="1.2" />
+            <path d="M8 9.5h8l1.2 3.2a2 2 0 0 1 .1.7v6.1a2 2 0 0 1-2 2H8.7a2 2 0 0 1-2-2v-6.1c0-.24.04-.48.1-.7L8 9.5Z" />
+            <path d="M7.2 15.5h9.6" />
+          </svg>
+        </div>
+        <div class="brand">
+          <h1 id="brandTitle">Raquel Nails</h1>
+          <p id="brandSub">Catálogo visual</p>
+        </div>
+      </div>
+      <span class="status-chip">Tabela vigente</span>
+    </header>
+
+    <!-- Banner slim degradê (visível APENAS nas abas das clientes) -->
+    <section class="hero" id="clientHero">
+      <p id="heroText">Acabamento limpo, tons que combinam com tudo</p>
+    </section>
+
+    <!-- ABA 1: Catálogo -->
+    <main id="view-catalogo">
+      <div class="toolbar">
+        <div class="pills" id="categoryPills"></div>
+        <input class="search" id="searchInput" type="search" placeholder="Buscar por nome, categoria ou selo..." />
+      </div>
+      <div class="grid" id="catalogGrid"></div>
+    </main>
+
+    <!-- ABA 2: Favoritas -->
+    <section class="section-panel" id="view-favoritos">
+      <h2 class="section-title">Favoritas (<span id="favCount">0</span>)</h2>
+      <p class="section-sub">Suas referências salvas neste dispositivo.</p>
+      <div class="grid" id="favoritesGrid" style="margin-top:14px;"></div>
+    </section>
+
+    <!-- ABA 3: Regras -->
+    <section class="section-panel" id="view-regras">
+      <h2 class="section-title">Regras do estúdio</h2>
+      <p class="section-sub">Informações importantes para um atendimento tranquilo.</p>
+      <div class="info-banner-wrap" id="rulesBannerView">
+        <img id="rulesBannerImg" alt="Banner de regras" />
+      </div>
+      <div class="guides" id="rulesListClient"></div>
+    </section>
+
+    <!-- ABA 4: Cuidados -->
+    <section class="section-panel" id="view-cuidados">
+      <h2 class="section-title">Cuidados com as unhas</h2>
+      <p class="section-sub">Dicas para manter seu acabamento impecável por mais tempo.</p>
+      <div class="info-banner-wrap" id="careBannerView">
+        <img id="careBannerImg" alt="Banner de cuidados" />
+      </div>
+      <div class="guides" id="careListClient"></div>
+    </section>
+
+    <!-- ÁREA OCULTA: Gestão (bloqueada sempre ao sair) -->
+    <section class="section-panel" id="view-dono">
+      <div class="admin-header-bar">
+        <div>
+          <h2 class="section-title">Área de Gestão • v2.6</h2>
+          <p class="section-sub">Acesso restrito protegido por senha local.</p>
+        </div>
+        <button type="button" class="btn-soft" id="btnExitOwner">Sair da gestão</button>
+      </div>
+
+      <!-- Tela de senha (exigida toda vez que entra) -->
+      <div id="ownerLoginBox" class="admin-block">
+        <h3>Desbloquear painel</h3>
+        <p class="section-sub" style="margin-bottom:10px;">Digite a senha local para acessar as configurações (padrão: <strong>1234</strong>).</p>
+        <div class="form-grid" style="max-width:460px;">
+          <div class="pass-wrap">
+            <input id="ownerPass" type="password" placeholder="Digite sua senha" autocomplete="off" />
+            <button type="button" class="eye-btn" id="btnTogglePass" aria-label="Mostrar ou ocultar senha"></button>
+          </div>
+          <button type="button" class="btn-primary" id="btnLogin">Desbloquear</button>
+        </div>
+      </div>
+
+      <!-- Conteúdo liberado apenas enquanto adminUnlocked === true em memória -->
+      <div id="ownerPanel" style="display:none;">
+        <!-- Bloco superior fixo: Segurança, Dados Gerais e Categorias -->
+        <div class="admin-block">
+          <h3>1. Segurança local</h3>
+          <div class="form-grid" style="max-width:520px;">
+            <div class="pass-wrap">
+              <input id="newOwnerPass" type="password" placeholder="Nova senha local (mín. 4 dígitos)" autocomplete="new-password" />
+              <button type="button" class="eye-btn" id="btnToggleNewPass" aria-label="Mostrar ou ocultar nova senha"></button>
+            </div>
+            <button type="button" class="btn-primary" id="btnSavePass">Salvar nova senha</button>
+          </div>
+        </div>
+
+        <div class="admin-block">
+          <h3>2. Dados gerais do catálogo</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="cfgTitle">Título do estúdio</label>
+              <input id="cfgTitle" placeholder="Raquel Nails" />
+            </div>
+            <div class="field-group">
+              <label for="cfgSub">Subtítulo</label>
+              <input id="cfgSub" placeholder="Catálogo visual" />
+            </div>
+            <div class="field-group">
+              <label for="cfgHeroText">Texto do banner slim</label>
+              <input id="cfgHeroText" placeholder="Acabamento limpo, tons que combinam com tudo" />
+            </div>
+          </div>
+
+          <!-- v2.6: Logo personalizada do estúdio com fallback automático para SVG de esmalte -->
+          <div class="form-grid" style="margin-top:10px; align-items:end;">
+            <div class="field-group">
+              <label for="logoFile">Logo do estúdio (opcional — sem foto usa o esmalte)</label>
+              <input id="logoFile" type="file" accept="image/*" />
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-danger" id="btnRemoveLogo">Remover logo / usar esmalte padrão</button>
+            </div>
+          </div>
+          <div class="preview-box" id="logoPreviewBox">
+            <img id="logoPreviewImg" alt="Prévia da logo do estúdio" />
+          </div>
+
+          <div style="margin-top:10px;">
+            <button type="button" class="btn-primary" id="btnSaveCfg">Salvar dados gerais</button>
+          </div>
+        </div>
+
+        <div class="admin-block">
+          <h3>3. Categorias e filtros</h3>
+          <div class="form-grid" style="max-width:520px;">
+            <input id="newCatName" placeholder="Nova categoria (ex.: Banho de Gel)" />
+            <button type="button" class="btn-soft" id="btnAddCat">Adicionar categoria</button>
+          </div>
+          <div class="cat-manage-list" id="catManageList"></div>
+        </div>
+
+        <!-- Navegação por cápsulas com degradê -->
+        <div class="capsule-nav" role="tablist" aria-label="Subtelas de gestão">
+          <button type="button" class="capsule-btn active" data-subview="add-svc">Adicionar serviço</button>
+          <button type="button" class="capsule-btn" data-subview="list-svc">Serviços existentes</button>
+          <button type="button" class="capsule-btn" data-subview="manage-rules">Gerenciar Regras</button>
+          <button type="button" class="capsule-btn" data-subview="manage-care">Gerenciar Cuidados</button>
+        </div>
+
+        <!-- Subtela 1: Adicionar / Editar Serviço -->
+        <div class="admin-subview active" id="subview-add-svc">
+          <h3 id="svcFormHeading" style="font-size:1rem; font-weight:800; margin-bottom:10px;">Adicionar novo serviço</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="svcName">Nome do serviço</label>
+              <input id="svcName" placeholder="Ex.: Fibra de Vidro Clássica" />
+            </div>
+            <div class="field-group">
+              <label for="svcCat">Categoria</label>
+              <select id="svcCat"></select>
+            </div>
+            <div class="field-group">
+              <label for="svcBadge">Selo (opcional)</label>
+              <input id="svcBadge" placeholder="Ex.: Novo, Promo, Mais pedido" />
+            </div>
+            <div class="field-group">
+              <label for="svcPrice">Preço (R$)</label>
+              <input id="svcPrice" type="number" step="0.01" placeholder="120.00" />
+            </div>
+            <div class="field-group">
+              <label for="svcTime">Duração</label>
+              <input id="svcTime" placeholder="Ex.: 1h30" />
+            </div>
+            <div class="field-group">
+              <label for="svcFile">Foto do procedimento (trocar ou adicionar)</label>
+              <input id="svcFile" type="file" accept="image/*" />
+            </div>
+          </div>
+          <div class="preview-box" id="svcPreviewBox">
+            <img id="svcPreviewImg" alt="Preview da foto" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <button type="button" class="btn-danger" id="btnRemoveSvcImg" style="display:none;">Remover imagem</button>
+          </div>
+          <div class="field-group" style="margin-top:10px;">
+            <label for="svcDesc">Descrição</label>
+            <textarea id="svcDesc" placeholder="Descreva acabamento, formato ou detalhes..."></textarea>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="btn-primary" id="btnSaveSvc">Salvar serviço</button>
+            <button type="button" class="btn-soft" id="btnCancelSvcEdit" style="display:none;">Cancelar edição</button>
+          </div>
+        </div>
+
+        <!-- Subtela 2: Serviços existentes -->
+        <div class="admin-subview" id="subview-list-svc">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="font-size:1rem; font-weight:800;">Serviços existentes (<span id="adminSvcCount">0</span>)</h3>
+            <button type="button" class="btn-soft" id="btnResetDemo">Restaurar exemplos</button>
+          </div>
+          <div class="admin-list" id="adminServiceList"></div>
+        </div>
+
+        <!-- Subtela 3: Gerenciar Regras -->
+        <div class="admin-subview" id="subview-manage-rules">
+          <h3 style="font-size:1rem; font-weight:800; margin-bottom:10px;">Banner da aba Regras</h3>
+          <div class="form-grid" style="max-width:520px;">
+            <input id="rulesBannerFile" type="file" accept="image/*" />
+            <button type="button" class="btn-danger" id="btnRemoveRulesBanner">Remover banner</button>
+          </div>
+          <div class="preview-box" id="rulesBannerPreviewBox">
+            <img id="rulesBannerPreviewImg" alt="Preview banner de regras" />
+          </div>
+
+          <h3 style="font-size:0.96rem; font-weight:800; margin:18px 0 8px;">Adicionar / editar regra</h3>
+          <div class="form-grid">
+            <input id="ruleTitle" placeholder="Título da regra (ex.: Pontualidade)" />
+            <input id="ruleText" placeholder="Texto explicativo" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="btn-primary" id="btnSaveRule">Salvar regra</button>
+            <button type="button" class="btn-soft" id="btnCancelRuleEdit" style="display:none;">Cancelar edição</button>
+          </div>
+          <div class="admin-list" id="adminRulesList"></div>
+        </div>
+
+        <!-- Subtela 4: Gerenciar Cuidados -->
+        <div class="admin-subview" id="subview-manage-care">
+          <h3 style="font-size:1rem; font-weight:800; margin-bottom:10px;">Banner da aba Cuidados</h3>
+          <div class="form-grid" style="max-width:520px;">
+            <input id="careBannerFile" type="file" accept="image/*" />
+            <button type="button" class="btn-danger" id="btnRemoveCareBanner">Remover banner</button>
+          </div>
+          <div class="preview-box" id="careBannerPreviewBox">
+            <img id="careBannerPreviewImg" alt="Preview banner de cuidados" />
+          </div>
+
+          <h3 style="font-size:0.96rem; font-weight:800; margin:18px 0 8px;">Adicionar / editar cuidado</h3>
+          <div class="form-grid">
+            <input id="careTitle" placeholder="Título do cuidado (ex.: Remoção segura)" />
+            <input id="careText" placeholder="Texto explicativo" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="btn-primary" id="btnSaveCare">Salvar cuidado</button>
+            <button type="button" class="btn-soft" id="btnCancelCareEdit" style="display:none;">Cancelar edição</button>
+          </div>
+          <div class="admin-list" id="adminCareList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé com gatilho oculto de 5 cliques/toques -->
+    <footer>
+      <span id="microGate">Raquel Nails • v2.6</span>
+    </footer>
+  </div>
+
+  <!-- Toast de feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal de detalhes do serviço -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <img class="modal-img" id="modalImg" alt="" />
+      <div class="modal-body">
+        <span class="tag" id="modalCat"></span>
+        <h3 id="modalTitle" style="font-size:1.2rem; font-weight:800;"></h3>
+        <p id="modalDesc" style="color:var(--muted); font-size:0.88rem; line-height:1.45;"></p>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong id="modalPrice" style="font-size:1.1rem;"></strong>
+          <span class="meta" id="modalTime"></span>
+        </div>
+        <button type="button" class="btn-soft" id="btnCloseModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dock inferior iOS com 4 abas -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button type="button" class="nav-btn active" data-tab="catalogo">Catálogo</button>
+    <button type="button" class="nav-btn" data-tab="favoritos">Favoritas</button>
+    <button type="button" class="nav-btn" data-tab="regras">Regras</button>
+    <button type="button" class="nav-btn" data-tab="cuidados">Cuidados</button>
+  </nav>
+
+  <script>
+    // Chaves do localStorage (adminUnlocked NUNCA é salvo aqui)
+    const KEYS = {
+      services: "raquel_nails_v26_services",
+      cfg: "raquel_nails_v26_cfg",
+      favs: "raquel_nails_v26_favs",
+      cats: "raquel_nails_v26_cats",
+      pass: "raquel_nails_v26_pass",
+      rules: "raquel_nails_v26_rules",
+      care: "raquel_nails_v26_care",
+      rulesBanner: "raquel_nails_v26_rules_banner",
+      careBanner: "raquel_nails_v26_care_banner"
+    };
+
+    const FALLBACK_CAT = "Outros";
+    const EYE_OPEN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    const EYE_OFF_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88A3 3 0 0 0 14.12 14.12"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`;
+    const DEFAULT_LOGO_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="2.5" width="5" height="4.5" rx="1.2" /><path d="M8 9.5h8l1.2 3.2a2 2 0 0 1 .1.7v6.1a2 2 0 0 1-2 2H8.7a2 2 0 0 1-2-2v-6.1c0-.24.04-.48.1-.7L8 9.5Z" /><path d="M7.2 15.5h9.6" /></svg>`;
+
+    const DEFAULT_CFG = {
+      title: "Raquel Nails",
+      sub: "Catálogo visual",
+      heroText: "Acabamento limpo, tons que combinam com tudo",
+      logoUrl: "" // Preparado para URL do Firebase Storage ou dataURL temporário
+    };
+
+    const DEFAULT_CATS = ["Alongamento", "Esmaltação", "Adicionais", "Manutenção", "Spa"];
+
+    const DEFAULT_SERVICES = [
+      { id: "s1", name: "Banho de Gel Natural", category: "Alongamento", badge: "Mais pedido", price: 110, duration: "1h30", desc: "Camada fina de proteção com brilho espelhado e toque natural.", img: "" },
+      { id: "s2", name: "Fibra de Vidro Clássica", category: "Alongamento", badge: "Destaque", price: 155, duration: "2h10", desc: "Formato amendoado, bailarino ou quadrado com estrutura leve.", img: "" },
+      { id: "s3", name: "Soft Gel Clean", category: "Alongamento", badge: "Novo", price: 135, duration: "1h40", desc: "Caimento uniforme e visual minimalista discreto.", img: "" },
+      { id: "s4", name: "Esmaltação em Gel Rosé", category: "Esmaltação", badge: "Clássico", price: 65, duration: "50 min", desc: "Cobertura nude rosada com secagem imediata e alto brilho.", img: "" },
+      { id: "s5", name: "Francesinha Reversa", category: "Esmaltação", badge: "", price: 85, duration: "1h15", desc: "Borda limpa e acabamento delicado nas pontas.", img: "" },
+      { id: "s6", name: "Efeito Cromado Pérola", category: "Adicionais", badge: "Tendência", price: 25, duration: "+15 min", desc: "Reflexo perolado suave sobre base clara ou rosé.", img: "" },
+      { id: "s7", name: "Manutenção de Fibra", category: "Manutenção", badge: "", price: 95, duration: "1h40", desc: "Nivelamento do ápice, lixamento técnico e novo selo.", img: "" },
+      { id: "s8", name: "Spa das Mãos & Cutículas", category: "Spa", badge: "Relax", price: 55, duration: "40 min", desc: "Esfoliação suave, máscara nutritiva e massagem.", img: "" }
+    ];
+
+    const DEFAULT_RULES = [
+      { id: "r1", title: "Pontualidade", text: "Tolerância de até 10 minutos de atraso. Caso surja algum imprevisto, avise com antecedência." },
+      { id: "r2", title: "Acompanhantes", text: "Para manter o ambiente calmo e confortável, traga acompanhantes apenas quando necessário." },
+      { id: "r3", title: "Tabela vigente", text: "Valores e formatos seguem a tabela atual; confirme o modelo desejado antes de iniciar." }
+    ];
+
+    const DEFAULT_CARE = [
+      { id: "c1", title: "Antes do atendimento", text: "Evite cremes oleosos no dia e separe 2 ou 3 referências do comprimento que você prefere." },
+      { id: "c2", title: "Durabilidade média", text: "Esmaltação em gel dura de 2 a 3 semanas; alongamentos variam conforme a rotina." },
+      { id: "c3", title: "Remoção segura", text: "Nunca arranque o gel ou a fibra em casa; a remoção profissional preserva a unha natural." }
+    ];
+
+    // Leitura segura contra JSON corrompido
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSave(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch {
+        showToast("Armazenamento cheio. Tente uma imagem menor.");
+        return false;
+      }
+    }
+
+    // Estado persistido
+    let cfg = { ...DEFAULT_CFG, ...(safeLoad(KEYS.cfg, {}) || {}) };
+    let categories = safeLoad(KEYS.cats, null);
+    if (!Array.isArray(categories) || categories.length === 0) categories = [...DEFAULT_CATS];
+    let services = safeLoad(KEYS.services, null);
+    if (!Array.isArray(services) || services.length === 0) services = DEFAULT_SERVICES.map((s) => ({ ...s }));
+    let favs = safeLoad(KEYS.favs, []);
+    if (!Array.isArray(favs)) favs = [];
+    let rules = safeLoad(KEYS.rules, null);
+    if (!Array.isArray(rules)) rules = DEFAULT_RULES.map((r) => ({ ...r }));
+    let care = safeLoad(KEYS.care, null);
+    if (!Array.isArray(care)) care = DEFAULT_CARE.map((c) => ({ ...c }));
+    let rulesBanner = safeLoad(KEYS.rulesBanner, "") || "";
+    let careBanner = safeLoad(KEYS.careBanner, "") || "";
+    let ownerPassword = "1234";
+    try {
+      const savedPass = localStorage.getItem(KEYS.pass);
+      if (savedPass && savedPass.trim()) ownerPassword = savedPass;
+    } catch {
+      // Mantém senha padrão em memória
+    }
+
+    // Estado APENAS em memória (zerado ao sair ou recarregar)
+    let adminUnlocked = false;
+    let currentTab = "catalogo";
+    let currentCat = "Todas";
+    let currentSubview = "add-svc";
+    let editingSvcId = null;
+    let editingRuleId = null;
+    let editingCareId = null;
+    let pendingSvcImg = "";
+    let svcImgCleared = false;
+    let pendingLogoUrl = "";
+    let logoCleared = false;
+    let gateClicks = 0;
+    let gateTimer = null;
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatPrice(val) {
+      const num = Number(val) || 0;
+      return num.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function placeholderImg(label) {
+      const safe = escapeHtml((label || "Raquel Nails").slice(0, 24));
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6ECE4"/><stop offset="100%" stop-color="#E6C7C4"/></linearGradient></defs><rect width="600" height="450" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6E4A47" font-family="sans-serif" font-size="26" font-weight="700">${safe}</text></svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function syncCategoryOptions() {
+      const sel = document.getElementById("svcCat");
+      const prev = sel.value;
+      sel.innerHTML = categories.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (categories.includes(prev)) sel.value = prev;
+      if (currentCat !== "Todas" && !categories.includes(currentCat)) currentCat = "Todas";
+    }
+
+    function applyCfg() {
+      document.title = `${cfg.title || DEFAULT_CFG.title} — Catálogo v2.6`;
+      document.getElementById("brandTitle").textContent = cfg.title || DEFAULT_CFG.title;
+      document.getElementById("brandSub").textContent = cfg.sub || DEFAULT_CFG.sub;
+      document.getElementById("heroText").textContent = cfg.heroText || DEFAULT_CFG.heroText;
+      document.getElementById("cfgTitle").value = cfg.title || "";
+      document.getElementById("cfgSub").value = cfg.sub || "";
+      document.getElementById("cfgHeroText").value = cfg.heroText || "";
+
+      // v2.6: Renderiza logo personalizada se definida; caso contrário, mantém o SVG minimalista de esmalte
+      const avatarEl = document.getElementById("brandAvatar");
+      const activeLogo = logoCleared ? "" : (pendingLogoUrl || cfg.logoUrl || "");
+      if (activeLogo) {
+        avatarEl.innerHTML = `<img src="${escapeHtml(activeLogo)}" alt="Logo ${escapeHtml(cfg.title || DEFAULT_CFG.title)}" />`;
+      } else {
+        avatarEl.innerHTML = DEFAULT_LOGO_SVG;
+      }
+
+      const logoBox = document.getElementById("logoPreviewBox");
+      const logoImg = document.getElementById("logoPreviewImg");
+      if (activeLogo) {
+        logoImg.src = activeLogo;
+        logoBox.classList.add("show");
+      } else {
+        logoImg.removeAttribute("src");
+        logoBox.classList.remove("show");
+      }
+    }
+
+    function renderPills() {
+      const wrap = document.getElementById("categoryPills");
+      const list = ["Todas", ...categories];
+      wrap.innerHTML = list
+        .map((cat) => `<button type="button" class="pill ${cat === currentCat ? "active" : ""}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`)
+        .join("");
+    }
+
+    function cardHtml(s) {
+      const isFav = favs.includes(s.id);
+      const src = s.img || placeholderImg(s.name);
+      return `
+        <article class="card" data-open="${escapeHtml(s.id)}">
+          <div class="thumb-wrap">
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(s.name)}" loading="lazy" />
+            ${s.badge ? `<span class="badge">${escapeHtml(s.badge)}</span>` : ""}
+            <button type="button" class="fav-btn ${isFav ? "active" : ""}" data-fav="${escapeHtml(s.id)}" aria-label="Favoritar">${isFav ? "♥" : "♡"}</button>
+          </div>
+          <div class="card-body">
+            <span class="tag">${escapeHtml(s.category || FALLBACK_CAT)}</span>
+            <h3 class="card-title">${escapeHtml(s.name)}</h3>
+            <p class="card-desc">${escapeHtml(s.desc || "")}</p>
+            <div class="card-foot">
+              <span class="price">${formatPrice(s.price)}</span>
+              <span class="meta">${escapeHtml(s.duration || "")}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = services.filter((s) => {
+        const catOk = currentCat === "Todas" || (s.category || FALLBACK_CAT) === currentCat;
+        const hay = `${s.name || ""} ${s.desc || ""} ${s.category || ""} ${s.badge || ""}`.toLowerCase();
+        return catOk && (!q || hay.includes(q));
+      });
+      const grid = document.getElementById("catalogGrid");
+      grid.innerHTML = filtered.length ? filtered.map(cardHtml).join("") : `<div class="empty">Nenhum procedimento encontrado.</div>`;
+    }
+
+    function renderFavorites() {
+      const list = services.filter((s) => favs.includes(s.id));
+      document.getElementById("favCount").textContent = String(list.length);
+      const grid = document.getElementById("favoritesGrid");
+      grid.innerHTML = list.length ? list.map(cardHtml).join("") : `<div class="empty">Você ainda não favoritou nenhum procedimento.</div>`;
+    }
+
+    function renderGuides() {
+      const rBannerWrap = document.getElementById("rulesBannerView");
+      const rBannerImg = document.getElementById("rulesBannerImg");
+      if (rulesBanner) {
+        rBannerImg.src = rulesBanner;
+        rBannerWrap.classList.add("has-img");
+      } else {
+        rBannerImg.removeAttribute("src");
+        rBannerWrap.classList.remove("has-img");
+      }
+
+      const cBannerWrap = document.getElementById("careBannerView");
+      const cBannerImg = document.getElementById("careBannerImg");
+      if (careBanner) {
+        cBannerImg.src = careBanner;
+        cBannerWrap.classList.add("has-img");
+      } else {
+        cBannerImg.removeAttribute("src");
+        cBannerWrap.classList.remove("has-img");
+      }
+
+      document.getElementById("rulesListClient").innerHTML = rules.length
+        ? rules.map((r) => `<div class="guide-card"><h3>${escapeHtml(r.title)}</h3><p>${escapeHtml(r.text)}</p></div>`).join("")
+        : `<div class="empty">Nenhuma regra cadastrada no momento.</div>`;
+
+      document.getElementById("careListClient").innerHTML = care.length
+        ? care.map((c) => `<div class="guide-card"><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.text)}</p></div>`).join("")
+        : `<div class="empty">Nenhuma dica de cuidado cadastrada no momento.</div>`;
+    }
+
+    function renderAdminCats() {
+      const wrap = document.getElementById("catManageList");
+      wrap.innerHTML = categories
+        .map((c) => `
+          <span class="cat-chip-edit">
+            ${escapeHtml(c)}
+            <button type="button" class="cat-remove-btn" data-del-cat="${escapeHtml(c)}" title="Remover categoria" aria-label="Remover ${escapeHtml(c)}">×</button>
+          </span>
+        `)
+        .join("");
+    }
+
+    function renderAdminServices() {
+      document.getElementById("adminSvcCount").textContent = String(services.length);
+      document.getElementById("adminServiceList").innerHTML = services.length
+        ? services.map((s) => `
+            <div class="admin-item">
+              <div class="admin-item-row">
+                <div class="admin-item-info">
+                  <img class="admin-thumb" src="${escapeHtml(s.img || placeholderImg(s.name))}" alt="${escapeHtml(s.name)}" />
+                  <div>
+                    <strong>${escapeHtml(s.name)}</strong>
+                    <div class="meta">${escapeHtml(s.category || FALLBACK_CAT)} • ${formatPrice(s.price)} • ${escapeHtml(s.duration || "")}</div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn-soft" data-edit-svc="${escapeHtml(s.id)}">Editar</button>
+                  <button type="button" class="btn-danger" data-del-svc="${escapeHtml(s.id)}">Excluir</button>
+                </div>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="empty">Nenhum serviço cadastrado.</div>`;
+    }
+
+    function renderAdminGuides() {
+      const rBox = document.getElementById("rulesBannerPreviewBox");
+      const rImg = document.getElementById("rulesBannerPreviewImg");
+      if (rulesBanner) {
+        rImg.src = rulesBanner;
+        rBox.classList.add("show");
+      } else {
+        rImg.removeAttribute("src");
+        rBox.classList.remove("show");
+      }
+
+      const cBox = document.getElementById("careBannerPreviewBox");
+      const cImg = document.getElementById("careBannerPreviewImg");
+      if (careBanner) {
+        cImg.src = careBanner;
+        cBox.classList.add("show");
+      } else {
+        cImg.removeAttribute("src");
+        cBox.classList.remove("show");
+      }
+
+      document.getElementById("adminRulesList").innerHTML = rules.length
+        ? rules.map((r) => `
+            <div class="admin-item">
+              <div class="admin-item-row">
+                <div>
+                  <strong>${escapeHtml(r.title)}</strong>
+                  <div class="meta">${escapeHtml(r.text)}</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn-soft" data-edit-rule="${escapeHtml(r.id)}">Editar</button>
+                  <button type="button" class="btn-danger" data-del-rule="${escapeHtml(r.id)}">Excluir</button>
+                </div>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="empty">Nenhuma regra cadastrada.</div>`;
+
+      document.getElementById("adminCareList").innerHTML = care.length
+        ? care.map((c) => `
+            <div class="admin-item">
+              <div class="admin-item-row">
+                <div>
+                  <strong>${escapeHtml(c.title)}</strong>
+                  <div class="meta">${escapeHtml(c.text)}</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn-soft" data-edit-care="${escapeHtml(c.id)}">Editar</button>
+                  <button type="button" class="btn-danger" data-del-care="${escapeHtml(c.id)}">Excluir</button>
+                </div>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="empty">Nenhum cuidado cadastrado.</div>`;
+    }
+
+    function renderAll() {
+      syncCategoryOptions();
+      renderPills();
+      renderCatalog();
+      renderFavorites();
+      renderGuides();
+      renderAdminCats();
+      renderAdminServices();
+      renderAdminGuides();
+    }
+
+    function switchSubview(subview) {
+      currentSubview = subview;
+      document.querySelectorAll(".capsule-btn").forEach((b) => b.classList.toggle("active", b.dataset.subview === subview));
+      document.querySelectorAll(".admin-subview").forEach((v) => v.classList.toggle("active", v.id === "subview-" + subview));
+    }
+
+    function syncAdminGateUI() {
+      const isOwner = currentTab === "dono";
+      document.getElementById("clientHero").style.display = isOwner ? "none" : "flex";
+      document.getElementById("bottomNav").classList.toggle("hidden", isOwner);
+      document.body.classList.toggle("admin-open", isOwner);
+
+      if (isOwner) {
+        document.getElementById("ownerLoginBox").style.display = adminUnlocked ? "none" : "block";
+        document.getElementById("ownerPanel").style.display = adminUnlocked ? "block" : "none";
+      }
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("view-catalogo").style.display = tab === "catalogo" ? "block" : "none";
+      ["favoritos", "regras", "cuidados", "dono"].forEach((t) => {
+        document.getElementById("view-" + t).classList.toggle("active", tab === t);
+      });
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      syncAdminGateUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function lockAdminNow() {
+      adminUnlocked = false;
+      pendingLogoUrl = "";
+      logoCleared = false;
+      document.getElementById("ownerPass").value = "";
+      document.getElementById("newOwnerPass").value = "";
+      document.getElementById("logoFile").value = "";
+      applyCfg();
+      switchTab("catalogo");
+    }
+
+    function resetSvcForm() {
+      editingSvcId = null;
+      pendingSvcImg = "";
+      svcImgCleared = false;
+      document.getElementById("svcFormHeading").textContent = "Adicionar novo serviço";
+      document.getElementById("btnCancelSvcEdit").style.display = "none";
+      document.getElementById("btnRemoveSvcImg").style.display = "none";
+      ["svcName", "svcBadge", "svcPrice", "svcTime", "svcFile", "svcDesc"].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("svcPreviewBox").classList.remove("show");
+    }
+
+    function resetRuleForm() {
+      editingRuleId = null;
+      document.getElementById("ruleTitle").value = "";
+      document.getElementById("ruleText").value = "";
+      document.getElementById("btnCancelRuleEdit").style.display = "none";
+    }
+
+    function resetCareForm() {
+      editingCareId = null;
+      document.getElementById("careTitle").value = "";
+      document.getElementById("careText").value = "";
+      document.getElementById("btnCancelCareEdit").style.display = "none";
+    }
+
+    function readAndCompressImage(file, cb) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 900;
+          let { width, height } = img;
+          if (width > height && width > maxSide) {
+            height = Math.round((height * maxSide) / width);
+            width = maxSide;
+          } else if (height > maxSide) {
+            width = Math.round((width * maxSide) / height);
+            height = maxSide;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          cb(canvas.toDataURL("image/jpeg", 0.82));
+        };
+        img.onerror = () => cb(String(reader.result || ""));
+        img.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function bindEyeToggle(btnId, inputId) {
+      const btn = document.getElementById(btnId);
+      const input = document.getElementById(inputId);
+      btn.innerHTML = EYE_OPEN_SVG;
+      btn.addEventListener("click", () => {
+        const nextType = input.type === "password" ? "text" : "password";
+        input.type = nextType;
+        btn.innerHTML = nextType === "password" ? EYE_OPEN_SVG : EYE_OFF_SVG;
+      });
+    }
+
+    // Eventos de navegação e busca
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.getElementById("categoryPills").addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-cat]");
+      if (!pill) return;
+      currentCat = pill.dataset.cat;
+      renderPills();
+      renderCatalog();
+    });
+    document.getElementById("searchInput").addEventListener("input", renderCatalog);
+
+    // Favoritas e modal de detalhes
+    function handleGridClick(e) {
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) {
+        e.stopPropagation();
+        const id = favBtn.dataset.fav;
+        if (favs.includes(id)) favs = favs.filter((x) => x !== id);
+        else favs.push(id);
+        safeSave(KEYS.favs, favs);
+        renderCatalog();
+        renderFavorites();
+        return;
+      }
+      const card = e.target.closest("[data-open]");
+      if (!card) return;
+      const s = services.find((x) => x.id === card.dataset.open);
+      if (!s) return;
+      document.getElementById("modalImg").src = s.img || placeholderImg(s.name);
+      document.getElementById("modalCat").textContent = s.category || FALLBACK_CAT;
+      document.getElementById("modalTitle").textContent = s.name;
+      document.getElementById("modalDesc").textContent = s.desc || "";
+      document.getElementById("modalPrice").textContent = formatPrice(s.price);
+      document.getElementById("modalTime").textContent = s.duration || "";
+      document.getElementById("detailModal").classList.add("open");
+    }
+    document.getElementById("catalogGrid").addEventListener("click", handleGridClick);
+    document.getElementById("favoritesGrid").addEventListener("click", handleGridClick);
+    document.getElementById("btnCloseModal").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") e.currentTarget.classList.remove("open");
+    });
+
+    // Gatilho oculto de 5 cliques/toques no rodapé
+    document.getElementById("microGate").addEventListener("click", () => {
+      gateClicks += 1;
+      clearTimeout(gateTimer);
+      gateTimer = setTimeout(() => { gateClicks = 0; }, 1600);
+      if (gateClicks >= 5) {
+        gateClicks = 0;
+        adminUnlocked = false;
+        document.getElementById("ownerPass").value = "";
+        switchTab("dono");
+        showToast("Digite a senha para acessar a gestão.");
+      }
+    });
+
+    // Login e bloqueio rigoroso ao sair
+    bindEyeToggle("btnTogglePass", "ownerPass");
+    bindEyeToggle("btnToggleNewPass", "newOwnerPass");
+
+    document.getElementById("btnLogin").addEventListener("click", () => {
+      const typed = (document.getElementById("ownerPass").value || "").trim();
+      if (typed === ownerPassword) {
+        adminUnlocked = true;
+        document.getElementById("ownerPass").value = "";
+        syncAdminGateUI();
+        showToast("Painel desbloqueado.");
+      } else {
+        showToast("Senha incorreta.");
+      }
+    });
+
+    document.getElementById("btnExitOwner").addEventListener("click", () => {
+      lockAdminNow();
+      showToast("Gestão bloqueada.");
+    });
+
+    document.getElementById("btnSavePass").addEventListener("click", () => {
+      const next = (document.getElementById("newOwnerPass").value || "").trim();
+      if (next.length < 4) return showToast("Use ao menos 4 caracteres.");
+      ownerPassword = next;
+      try { localStorage.setItem(KEYS.pass, next); } catch {}
+      document.getElementById("newOwnerPass").value = "";
+      showToast("Nova senha local salva.");
+    });
+
+    // Salvar dados gerais e logo do estúdio (v2.6)
+    document.getElementById("logoFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      readAndCompressImage(file, (dataUrl) => {
+        pendingLogoUrl = dataUrl;
+        logoCleared = false;
+        applyCfg();
+      });
+    });
+
+    document.getElementById("btnRemoveLogo").addEventListener("click", () => {
+      pendingLogoUrl = "";
+      logoCleared = true;
+      document.getElementById("logoFile").value = "";
+      applyCfg();
+      showToast("Logo removida. Clique em Salvar dados gerais para aplicar o esmalte.");
+    });
+
+    document.getElementById("btnSaveCfg").addEventListener("click", () => {
+      const nextLogo = logoCleared ? "" : (pendingLogoUrl || cfg.logoUrl || "");
+      cfg = {
+        title: (document.getElementById("cfgTitle").value || "").trim() || DEFAULT_CFG.title,
+        sub: (document.getElementById("cfgSub").value || "").trim() || DEFAULT_CFG.sub,
+        heroText: (document.getElementById("cfgHeroText").value || "").trim() || DEFAULT_CFG.heroText,
+        logoUrl: nextLogo
+      };
+      pendingLogoUrl = "";
+      logoCleared = false;
+      document.getElementById("logoFile").value = "";
+      if (safeSave(KEYS.cfg, cfg)) {
+        applyCfg();
+        showToast("Dados gerais salvos.");
+      }
+    });
+
+    // Categorias: adicionar e remover sem apagar serviços existentes
+    document.getElementById("btnAddCat").addEventListener("click", () => {
+      const name = (document.getElementById("newCatName").value || "").trim();
+      if (!name) return showToast("Digite o nome da categoria.");
+      if (categories.some((c) => c.toLowerCase() === name.toLowerCase())) return showToast("Essa categoria já existe.");
+      categories.push(name);
+      safeSave(KEYS.cats, categories);
+      document.getElementById("newCatName").value = "";
+      renderAll();
+      showToast("Categoria adicionada.");
+    });
+
+    document.getElementById("catManageList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-del-cat]");
+      if (!btn) return;
+      const target = btn.dataset.delCat;
+      if (categories.length <= 1) return showToast("Mantenha ao menos 1 categoria.");
+      categories = categories.filter((c) => c !== target);
+      services = services.map((s) => (s.category === target ? { ...s, category: categories[0] || FALLBACK_CAT } : s));
+      safeSave(KEYS.cats, categories);
+      safeSave(KEYS.services, services);
+      renderAll();
+      showToast("Categoria removida sem perder serviços.");
+    });
+
+    // Subtelas em cápsula
+    document.querySelectorAll(".capsule-btn").forEach((b) => b.addEventListener("click", () => switchSubview(b.dataset.subview)));
+
+    // Upload, troca e remoção de foto de serviço (v2.6)
+    document.getElementById("svcFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      readAndCompressImage(file, (dataUrl) => {
+        pendingSvcImg = dataUrl;
+        svcImgCleared = false;
+        document.getElementById("svcPreviewImg").src = dataUrl;
+        document.getElementById("svcPreviewBox").classList.add("show");
+        document.getElementById("btnRemoveSvcImg").style.display = "inline-block";
+      });
+    });
+
+    document.getElementById("btnRemoveSvcImg").addEventListener("click", () => {
+      pendingSvcImg = "";
+      svcImgCleared = true;
+      document.getElementById("svcFile").value = "";
+      document.getElementById("svcPreviewImg").removeAttribute("src");
+      document.getElementById("svcPreviewBox").classList.remove("show");
+      document.getElementById("btnRemoveSvcImg").style.display = "none";
+      showToast("Imagem removida da prévia.");
+    });
+
+    document.getElementById("btnSaveSvc").addEventListener("click", () => {
+      const name = (document.getElementById("svcName").value || "").trim();
+      const price = parseFloat(document.getElementById("svcPrice").value);
+      if (!name || Number.isNaN(price)) return showToast("Informe o nome e o preço.");
+      const cat = document.getElementById("svcCat").value || categories[0] || FALLBACK_CAT;
+      const badge = (document.getElementById("svcBadge").value || "").trim();
+      const duration = (document.getElementById("svcTime").value || "").trim() || "1h";
+      const desc = (document.getElementById("svcDesc").value || "").trim() || "Procedimento atualizado no catálogo.";
+
+      if (editingSvcId) {
+        services = services.map((s) => {
+          if (s.id !== editingSvcId) return s;
+          const nextImg = svcImgCleared ? "" : (pendingSvcImg || s.img || "");
+          return { ...s, name, category: cat, badge, price, duration, desc, img: nextImg };
+        });
+        showToast("Serviço atualizado.");
+      } else {
+        const nextImg = svcImgCleared ? "" : pendingSvcImg;
+        services.unshift({ id: "s" + Date.now(), name, category: cat, badge, price, duration, desc, img: nextImg });
+        showToast("Serviço adicionado.");
+      }
+      safeSave(KEYS.services, services);
+      resetSvcForm();
+      renderAll();
+    });
+
+    document.getElementById("btnCancelSvcEdit").addEventListener("click", resetSvcForm);
+
+    document.getElementById("adminServiceList").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-svc]");
+      if (editBtn) {
+        const s = services.find((x) => x.id === editBtn.dataset.editSvc);
+        if (!s) return;
+        editingSvcId = s.id;
+        pendingSvcImg = s.img || "";
+        svcImgCleared = false;
+        document.getElementById("svcFile").value = "";
+        document.getElementById("svcFormHeading").textContent = `Editando: ${s.name}`;
+        document.getElementById("svcName").value = s.name || "";
+        document.getElementById("svcCat").value = s.category || FALLBACK_CAT;
+        document.getElementById("svcBadge").value = s.badge || "";
+        document.getElementById("svcPrice").value = s.price ?? "";
+        document.getElementById("svcTime").value = s.duration || "";
+        document.getElementById("svcDesc").value = s.desc || "";
+        document.getElementById("btnCancelSvcEdit").style.display = "inline-block";
+        if (pendingSvcImg) {
+          document.getElementById("svcPreviewImg").src = pendingSvcImg;
+          document.getElementById("svcPreviewBox").classList.add("show");
+          document.getElementById("btnRemoveSvcImg").style.display = "inline-block";
+        } else {
+          document.getElementById("svcPreviewImg").removeAttribute("src");
+          document.getElementById("svcPreviewBox").classList.remove("show");
+          document.getElementById("btnRemoveSvcImg").style.display = "none";
+        }
+        switchSubview("add-svc");
+        return;
+      }
+      const delBtn = e.target.closest("[data-del-svc]");
+      if (delBtn) {
+        const id = delBtn.dataset.delSvc;
+        services = services.filter((x) => x.id !== id);
+        favs = favs.filter((x) => x !== id);
+        safeSave(KEYS.services, services);
+        safeSave(KEYS.favs, favs);
+        renderAll();
+        showToast("Serviço excluído.");
+      }
+    });
+
+    document.getElementById("btnResetDemo").addEventListener("click", () => {
+      services = DEFAULT_SERVICES.map((s) => ({ ...s }));
+      safeSave(KEYS.services, services);
+      renderAll();
+      showToast("Exemplos restaurados.");
+    });
+
+    // Regras: banner + CRUD
+    document.getElementById("rulesBannerFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      readAndCompressImage(file, (dataUrl) => {
+        rulesBanner = dataUrl;
+        safeSave(KEYS.rulesBanner, rulesBanner);
+        renderGuides();
+        renderAdminGuides();
+        showToast("Banner de regras atualizado.");
+      });
+    });
+
+    document.getElementById("btnRemoveRulesBanner").addEventListener("click", () => {
+      rulesBanner = "";
+      document.getElementById("rulesBannerFile").value = "";
+      safeSave(KEYS.rulesBanner, "");
+      renderGuides();
+      renderAdminGuides();
+      showToast("Banner de regras removido.");
+    });
+
+    document.getElementById("btnSaveRule").addEventListener("click", () => {
+      const title = (document.getElementById("ruleTitle").value || "").trim();
+      const text = (document.getElementById("ruleText").value || "").trim();
+      if (!title || !text) return showToast("Preencha título e texto da regra.");
+      if (editingRuleId) {
+        rules = rules.map((r) => (r.id === editingRuleId ? { ...r, title, text } : r));
+        showToast("Regra atualizada.");
+      } else {
+        rules.push({ id: "r" + Date.now(), title, text });
+        showToast("Regra adicionada.");
+      }
+      safeSave(KEYS.rules, rules);
+      resetRuleForm();
+      renderGuides();
+      renderAdminGuides();
+    });
+
+    document.getElementById("btnCancelRuleEdit").addEventListener("click", resetRuleForm);
+
+    document.getElementById("adminRulesList").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-rule]");
+      if (editBtn) {
+        const r = rules.find((x) => x.id === editBtn.dataset.editRule);
+        if (!r) return;
+        editingRuleId = r.id;
+        document.getElementById("ruleTitle").value = r.title;
+        document.getElementById("ruleText").value = r.text;
+        document.getElementById("btnCancelRuleEdit").style.display = "inline-block";
+        return;
+      }
+      const delBtn = e.target.closest("[data-del-rule]");
+      if (delBtn) {
+        rules = rules.filter((x) => x.id !== delBtn.dataset.delRule);
+        safeSave(KEYS.rules, rules);
+        renderGuides();
+        renderAdminGuides();
+        showToast("Regra removida.");
+      }
+    });
+
+    // Cuidados: banner + CRUD
+    document.getElementById("careBannerFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      readAndCompressImage(file, (dataUrl) => {
+        careBanner = dataUrl;
+        safeSave(KEYS.careBanner, careBanner);
+        renderGuides();
+        renderAdminGuides();
+        showToast("Banner de cuidados atualizado.");
+      });
+    });
+
+    document.getElementById("btnRemoveCareBanner").addEventListener("click", () => {
+      careBanner = "";
+      document.getElementById("careBannerFile").value = "";
+      safeSave(KEYS.careBanner, "");
+      renderGuides();
+      renderAdminGuides();
+      showToast("Banner de cuidados removido.");
+    });
+
+    document.getElementById("btnSaveCare").addEventListener("click", () => {
+      const title = (document.getElementById("careTitle").value || "").trim();
+      const text = (document.getElementById("careText").value || "").trim();
+      if (!title || !text) return showToast("Preencha título e texto do cuidado.");
+      if (editingCareId) {
+        care = care.map((c) => (c.id === editingCareId ? { ...c, title, text } : c));
+        showToast("Cuidado atualizado.");
+      } else {
+        care.push({ id: "c" + Date.now(), title, text });
+        showToast("Cuidado adicionado.");
+      }
+      safeSave(KEYS.care, care);
+      resetCareForm();
+      renderGuides();
+      renderAdminGuides();
+    });
+
+    document.getElementById("btnCancelCareEdit").addEventListener("click", resetCareForm);
+
+    document.getElementById("adminCareList").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-care]");
+      if (editBtn) {
+        const c = care.find((x) => x.id === editBtn.dataset.editCare);
+        if (!c) return;
+        editingCareId = c.id;
+        document.getElementById("careTitle").value = c.title;
+        document.getElementById("careText").value = c.text;
+        document.getElementById("btnCancelCareEdit").style.display = "inline-block";
+        return;
+      }
+      const delBtn = e.target.closest("[data-del-care]");
+      if (delBtn) {
+        care = care.filter((x) => x.id !== delBtn.dataset.delCare);
+        safeSave(KEYS.care, care);
+        renderGuides();
+        renderAdminGuides();
+        showToast("Cuidado removido.");
+      }
+    });
+
+    // Inicialização
+    applyCfg();
+    renderAll();
+    syncAdminGateUI();
+  </script>
+</body>
+</html>
