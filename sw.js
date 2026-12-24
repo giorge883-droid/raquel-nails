@@ -1,4 +1,4 @@
-const CACHE_NAME = "raquel-nails-pwa-v31";
+const CACHE_NAME = "raquel-nails-pwa-v33";
 const CORE_ASSETS = [
   "./",
   "./index.html",
