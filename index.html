@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#C98C88" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Raquel Nails" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.ico" />
+  <link rel="apple-touch-icon" href="./icon.ico" />
+  <title>Raquel Nails — Catálogo v3.3</title>
+  <style>
+    /* Design tokens iOS/Tumblr: tons bege e rosé suave, cantos squircle e sombras delicadas */
+    :root {
+      --bg: #FAF6F2;
+      --bg-soft: #F3EAE2;
+      --surface: #FFFFFF;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --accent: #C98C88;
+      --accent-dark: #8E5B57;
+      --ink: #3E2F2B;
+      --muted: #7C6A65;
+      --line: rgba(142, 91, 87, 0.14);
+      --rose-grad: linear-gradient(135deg, #E2B8B4 0%, #C98C88 100%);
+      --hero-grad: linear-gradient(135deg, #F8EEE6 0%, #F1DFDC 52%, #E8C9C6 100%);
+      --capsule-grad: linear-gradient(135deg, #F3EAE2 0%, #EBD7D4 100%);
+      --capsule-active-grad: linear-gradient(135deg, #C98C88 0%, #8E5B57 100%);
+      --r-xl: 30px;
+      --r-lg: 24px;
+      --r-md: 18px;
+      --r-pill: 999px;
+      --shadow: 0 14px 32px rgba(62, 47, 43, 0.07);
+      --shadow-soft: 0 8px 20px rgba(142, 91, 87, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 8% 4%, #F4E4E1 0%, transparent 38%),
+        radial-gradient(circle at 92% 10%, #EFE3D7 0%, transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 108px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.admin-open {
+      padding-bottom: 42px;
+    }
+
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 12px 16px;
+      border-radius: var(--r-xl);
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: var(--rose-grad);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-soft);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .status-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      background: var(--bg-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hero {
+      background: var(--hero-grad);
+      border-radius: var(--r-pill);
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 20px rgba(62, 47, 43, 0.05);
+      margin-bottom: 14px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero p {
+      font-size: clamp(0.76rem, 2vw, 0.9rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        border-radius: var(--r-lg);
+        padding: 9px 12px;
+        margin-bottom: 12px;
+      }
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+      transition: transform 0.14s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--capsule-active-grad);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-soft);
+      white-space: nowrap;
+    }
+
+    .btn-soft {
+      background: var(--bg-soft);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: var(--r-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .btn-danger {
+      background: rgba(142, 91, 87, 0.12);
+      color: var(--accent-dark);
+      padding: 8px 13px;
+      border-radius: var(--r-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid rgba(142, 91, 87, 0.22);
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: var(--r-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pill.active {
+      background: var(--capsule-active-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .search {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      padding: 10px 16px;
+      color: var(--ink);
+      width: 100%;
+      max-width: 340px;
+      outline: none;
+      font-size: 0.86rem;
+      box-shadow: 0 4px 12px rgba(62, 47, 43, 0.04);
+    }
+
+    .search:focus { border-color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 860px) {
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.94);
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      box-shadow: 0 4px 10px rgba(62, 47, 43, 0.08);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(62, 47, 43, 0.08);
+    }
+
+    .fav-btn.active {
+      background: var(--capsule-active-grad);
+      color: #FFFFFF;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .tag {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .card-foot {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .price { font-weight: 800; font-size: 0.9rem; color: var(--ink); }
+    .price-label {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .meta { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+
+    .section-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--r-xl);
+      padding: 18px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .section-panel.active { display: block; }
+    .section-title { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    .info-banner-wrap {
+      margin-top: 14px;
+      display: none;
+      gap: 12px;
+      grid-template-columns: 1fr;
+    }
+    .info-banner-wrap.has-img { display: grid; }
+    .info-banner-wrap.count-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .info-banner-wrap.count-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    .info-banner-card {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(155deg, #FAF6F2 0%, #F3EAE2 100%);
+      box-shadow: 0 6px 18px rgba(62, 47, 43, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      cursor: zoom-in;
+    }
+
+    .info-banner-card img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 76vh;
+      object-fit: contain;
+      display: block;
+      border-radius: calc(var(--r-lg) - 8px);
+    }
+
+    .pass-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+    .pass-wrap input { padding-right: 46px; }
+    .eye-btn {
+      position: absolute;
+      right: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-pill);
+      background: var(--bg-soft);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+    }
+
+    .banner-admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .banner-admin-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(62, 47, 43, 0.05);
+    }
+
+    .banner-admin-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      display: block;
+      background: var(--bg-soft);
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .banner-admin-item-foot {
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dropzone {
+      border: 1.5px dashed rgba(142, 91, 87, 0.34);
+      background: var(--surface);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropzone.drag-active {
+      border-color: var(--accent-dark);
+      background: #F8ECEA;
+    }
+
+    .dropzone-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .draggable-item {
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .draggable-item:active { cursor: grabbing; }
+    .draggable-item.dragging {
+      opacity: 0.55;
+      transform: scale(0.98);
+      box-shadow: 0 12px 28px rgba(142, 91, 87, 0.22);
+    }
+    .draggable-item.drag-over {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(201, 140, 136, 0.35);
+    }
+
+    .drag-handle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: grab;
+    }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 24, 21, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 18px;
+      z-index: 80;
+    }
+
+    .lightbox-backdrop.open { display: grid; }
+
+    .lightbox-img {
+      max-width: min(94vw, 960px);
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: var(--r-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: var(--bg-soft);
+    }
+
+    .confirm-card {
+      width: min(400px, 100%);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--r-xl);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(62, 47, 43, 0.28);
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .confirm-actions button { flex: 1; min-width: 120px; }
+
+    .crop-card {
+      width: min(520px, 100%);
+      background: var(--surface);
+      border-radius: var(--r-xl);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(62, 47, 43, 0.34);
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .crop-stage {
+      position: relative;
+      width: 100%;
+      max-height: 54vh;
+      margin: 0 auto;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      background: #221815;
+      border: 1px solid var(--line);
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .crop-stage:active { cursor: grabbing; }
+
+    .crop-stage img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-drag: none;
+      max-width: none;
+      pointer-events: none;
+    }
+
+    .crop-ratio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .crop-ratio-btn {
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .crop-ratio-btn.active {
+      background: var(--capsule-active-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .crop-zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .crop-zoom-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-dark);
+      padding: 0;
+    }
+
+    .guides {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .guide-card {
+      background: linear-gradient(155deg, #FAF6F2 0%, #F3EAE2 100%);
+      border-radius: var(--r-md);
+      padding: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .guide-card h3 { font-size: 0.9rem; margin-bottom: 5px; font-weight: 800; color: var(--ink); }
+    .guide-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.45; white-space: pre-line; }
+
+    .admin-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .admin-block {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .admin-block h3 { font-size: 0.92rem; font-weight: 800; margin-bottom: 8px; color: var(--ink); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-group label { font-size: 0.72rem; font-weight: 700; color: var(--muted); padding-left: 4px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 82px; resize: vertical; }
+
+    .capsule-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    @media (min-width: 720px) {
+      .capsule-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .capsule-btn {
+      background: var(--capsule-grad);
+      color: var(--ink);
+      padding: 11px 14px;
+      border-radius: var(--r-pill);
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(62, 47, 43, 0.05);
+    }
+
+    .capsule-btn.active {
+      background: var(--capsule-active-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .admin-subview {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 16px;
+    }
+
+    .admin-subview.active { display: block; }
+
+    .preview-box {
+      margin-top: 8px;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      border: 1px dashed var(--accent);
+      background: var(--surface);
+      max-width: 320px;
+      display: none;
+    }
+
+    .preview-box.show { display: block; }
+    .preview-box img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .preview-box.editable-img::after {
+      content: "Toque para recortar";
+      display: block;
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .cat-manage-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .cat-chip-edit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .cat-remove-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--r-pill);
+      background: rgba(142, 91, 87, 0.14);
+      color: var(--accent-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .admin-list { display: grid; gap: 10px; margin-top: 12px; }
+    .admin-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .admin-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-item-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .admin-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+      padding: 6px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 36px rgba(62, 47, 43, 0.14);
+      z-index: 25;
+      max-width: calc(100vw - 20px);
+    }
+
+    .bottom-nav.hidden { display: none; }
+    .nav-btn {
+      padding: 9px 14px;
+      border-radius: var(--r-pill);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active {
+      background: var(--capsule-active-grad);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(142, 91, 87, 0.25);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(62, 47, 43, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: grid; }
+    #cropModal { z-index: 85; }
+
+    .modal-card {
+      width: min(480px, 100%);
+      background: var(--surface);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(62, 47, 43, 0.28);
+    }
+
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-soft);
+    }
+
+    .modal-body { padding: 18px; display: grid; gap: 10px; }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    #microGate {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      cursor: default;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: var(--r-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      z-index: 95;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(62, 47, 43, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    body:not(.admin-open) .toast { bottom: 84px; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      border: 1px dashed var(--line);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand-row">
+        <div class="avatar" id="brandAvatar" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9.5" y="2.5" width="5" height="4.5" rx="1.2" />
+            <path d="M8 9.5h8l1.2 3.2a2 2 0 0 1 .1.7v6.1a2 2 0 0 1-2 2H8.7a2 2 0 0 1-2-2v-6.1c0-.24.04-.48.1-.7L8 9.5Z" />
+            <path d="M7.2 15.5h9.6" />
+          </svg>
+        </div>
+        <div class="brand">
+          <h1 id="brandTitle">Raquel Nails</h1>
+          <p id="brandSub">Catálogo visual</p>
+        </div>
+      </div>
+      <span class="status-chip" id="syncStatus">Nuvem ao vivo</span>
+    </header>
+
+    <section class="hero" id="clientHero">
+      <p id="heroText">Acabamento limpo, tons que combinam com tudo</p>
+    </section>
+
+    <main id="view-catalogo">
+      <div class="toolbar">
+        <div class="pills" id="categoryPills"></div>
+        <input class="search" id="searchInput" type="search" placeholder="Buscar por nome, categoria ou selo..." />
+      </div>
+      <div class="grid" id="catalogGrid"></div>
+    </main>
+
+    <section class="section-panel" id="view-favoritos">
+      <h2 class="section-title">Favoritas (<span id="favCount">0</span>)</h2>
+      <p class="section-sub">Suas referências salvas neste dispositivo.</p>
+      <div class="grid" id="favoritesGrid" style="margin-top:14px;"></div>
+    </section>
+
+    <section class="section-panel" id="view-regras">
+      <h2 class="section-title">Regras do estúdio</h2>
+      <p class="section-sub">Informações importantes para um atendimento tranquilo.</p>
+      <div class="info-banner-wrap" id="rulesBannerView"></div>
+      <div class="guides" id="rulesListClient"></div>
+    </section>
+
+    <section class="section-panel" id="view-cuidados">
+      <h2 class="section-title">Cuidados com as unhas</h2>
+      <p class="section-sub">Dicas para manter seu acabamento impecável por mais tempo.</p>
+      <div class="info-banner-wrap" id="careBannerView"></div>
+      <div class="guides" id="careListClient"></div>
+    </section>
+
+    <section class="section-panel" id="view-dono">
+      <div class="admin-header-bar">
+        <div>
+          <h2 class="section-title">Área de Gestão • v3.3</h2>
+          <p class="section-sub" id="adminAuthStatus">Acesso restrito via Firebase Authentication.</p>
+        </div>
+        <button type="button" class="btn-soft" id="btnExitOwner">Sair da gestão</button>
+      </div>
+
+      <div id="ownerLoginBox" class="admin-block">
+        <h3>Entrar na conta administrativa</h3>
+        <p class="section-sub" style="margin-bottom:10px;">Use o e-mail e a senha cadastrados no Firebase Authentication.</p>
+        <div class="form-grid" style="max-width:640px; align-items:center;">
+          <input id="adminEmail" type="email" placeholder="E-mail do admin" autocomplete="off" />
+          <div class="pass-wrap">
+            <input id="adminPass" type="password" placeholder="Senha do admin" autocomplete="off" />
+            <button type="button" class="eye-btn" id="btnTogglePass" aria-label="Mostrar senha" title="Mostrar ou ocultar senha"></button>
+          </div>
+          <button type="button" class="btn-primary" id="btnLogin">Entrar</button>
+        </div>
+      </div>
+
+      <div id="ownerPanel" style="display:none;">
+        <div class="admin-block">
+          <h3>1. Dados gerais do catálogo</h3>
+          <div class="form-grid">
+            <div class="field-group"><label for="cfgTitle">Título do estúdio</label><input id="cfgTitle" placeholder="Raquel Nails" /></div>
+            <div class="field-group"><label for="cfgSub">Subtítulo</label><input id="cfgSub" placeholder="Catálogo visual" /></div>
+            <div class="field-group"><label for="cfgHeroText">Texto do banner slim</label><input id="cfgHeroText" placeholder="Acabamento limpo, tons que combinam com tudo" /></div>
+          </div>
+          <div class="form-grid" style="margin-top:10px; align-items:end;">
+            <div class="dropzone" data-drop-target="logo">
+              <label for="logoFile" style="font-size:0.72rem; font-weight:700; color:var(--muted);">Logo do estúdio (opcional)</label>
+              <input id="logoFile" type="file" accept="image/*" />
+              <span class="dropzone-hint">Arraste do WhatsApp/pasta, cole com Ctrl+V ou clique para recortar (1:1).</span>
+            </div>
+            <div><button type="button" class="btn-danger" id="btnRemoveLogo">Remover logo / usar esmalte padrão</button></div>
+          </div>
+          <div class="preview-box" id="logoPreviewBox"><img id="logoPreviewImg" alt="Prévia da logo" title="Clique para recortar a logo" /></div>
+          <div style="margin-top:10px;"><button type="button" class="btn-primary" id="btnSaveCfg">Salvar dados gerais</button></div>
+        </div>
+
+        <div class="admin-block">
+          <h3>2. Categorias e filtros</h3>
+          <p class="section-sub" style="margin-bottom:8px;">Arraste os filtros para escolher a ordem no catálogo.</p>
+          <div class="form-grid" style="max-width:520px;">
+            <input id="newCatName" placeholder="Nova categoria (ex.: Banho de Gel)" />
+            <button type="button" class="btn-soft" id="btnAddCat">Adicionar categoria</button>
+          </div>
+          <div class="cat-manage-list" id="catManageList"></div>
+        </div>
+
+        <div class="capsule-nav" role="tablist">
+          <button type="button" class="capsule-btn active" data-subview="add-svc">Adicionar serviço</button>
+          <button type="button" class="capsule-btn" data-subview="list-svc">Serviços existentes</button>
+          <button type="button" class="capsule-btn" data-subview="manage-rules">Gerenciar Regras</button>
+          <button type="button" class="capsule-btn" data-subview="manage-care">Gerenciar Cuidados</button>
+        </div>
+
+        <div class="admin-subview active" id="subview-add-svc">
+          <h3 id="svcFormHeading" style="font-size:1rem; font-weight:800; margin-bottom:10px;">Adicionar novo serviço</h3>
+          <div class="form-grid">
+            <div class="field-group"><label for="svcName">Nome</label><input id="svcName" placeholder="Ex.: Fibra de Vidro" /></div>
+            <div class="field-group"><label for="svcCat">Categoria</label><select id="svcCat"></select></div>
+            <div class="field-group"><label for="svcBadge">Selo</label><input id="svcBadge" placeholder="Ex.: Mais pedido" /></div>
+            <div class="field-group"><label for="svcPrice">Preço à vista (R$)</label><input id="svcPrice" type="number" step="0.01" placeholder="120.00" /></div>
+            <div class="field-group"><label for="svcCardPrice">Preço no cartão (R$)</label><input id="svcCardPrice" type="number" step="0.01" placeholder="135.00" /></div>
+            <div class="field-group"><label for="svcTime">Duração</label><input id="svcTime" placeholder="Ex.: 1h30" /></div>
+            <div class="dropzone" data-drop-target="svc">
+              <label for="svcFile" style="font-size:0.72rem; font-weight:700; color:var(--muted);">Foto</label>
+              <input id="svcFile" type="file" accept="image/*" />
+              <span class="dropzone-hint">Arraste do WhatsApp/pasta, cole com Ctrl+V ou clique para recortar (4:3).</span>
+            </div>
+          </div>
+          <div class="preview-box" id="svcPreviewBox"><img id="svcPreviewImg" alt="Preview" title="Clique para recortar a foto" /></div>
+          <div style="margin-top:8px;"><button type="button" class="btn-danger" id="btnRemoveSvcImg" style="display:none;">Remover imagem</button></div>
+          <div class="field-group" style="margin-top:10px;"><label for="svcDesc">Descrição</label><textarea id="svcDesc"></textarea></div>
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button type="button" class="btn-primary" id="btnSaveSvc">Salvar serviço</button>
+            <button type="button" class="btn-soft" id="btnCancelSvcEdit" style="display:none;">Cancelar edição</button>
+          </div>
+        </div>
+
+        <div class="admin-subview" id="subview-list-svc">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="font-size:1rem; font-weight:800;">Serviços existentes (<span id="adminSvcCount">0</span>)</h3>
+            <p class="section-sub" style="width:100%;">Arraste os serviços para definir quais aparecem primeiro.</p>
+            <button type="button" class="btn-soft" id="btnResetDemo">Restaurar exemplos</button>
+          </div>
+          <div class="admin-list" id="adminServiceList"></div>
+        </div>
+
+        <div class="admin-subview" id="subview-manage-rules">
+          <h3 style="font-size:1rem; font-weight:800; margin-bottom:4px;">Banners da aba Regras — Imagens (<span id="rulesBannerCount">0</span>/3)</h3>
+          <p class="section-sub" style="margin-bottom:10px;">Adicione até 3 imagens (arraste do WhatsApp, cole com Ctrl+V ou toque na imagem para recortar).</p>
+          <div class="dropzone" style="max-width:460px;" data-drop-target="rules">
+            <input id="rulesBannerFile" type="file" accept="image/*" />
+            <span class="dropzone-hint">Solte uma imagem aqui ou use Ctrl+V para abrir o recorte.</span>
+          </div>
+          <div class="banner-admin-grid" id="rulesBannerAdminList"></div>
+          <h3 style="font-size:0.96rem; font-weight:800; margin:18px 0 8px;">Adicionar / editar regra</h3>
+          <div class="form-grid">
+            <input id="ruleTitle" placeholder="Título da regra" />
+            <input id="ruleText" placeholder="Texto explicativo" />
+          </div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <button type="button" class="btn-primary" id="btnSaveRule">Salvar regra</button>
+            <button type="button" class="btn-soft" id="btnCancelRuleEdit" style="display:none;">Cancelar edição</button>
+          </div>
+          <div class="admin-list" id="adminRulesList"></div>
+        </div>
+
+        <div class="admin-subview" id="subview-manage-care">
+          <h3 style="font-size:1rem; font-weight:800; margin-bottom:4px;">Banners da aba Cuidados — Imagens (<span id="careBannerCount">0</span>/3)</h3>
+          <p class="section-sub" style="margin-bottom:10px;">Adicione até 3 imagens (arraste do WhatsApp, cole com Ctrl+V ou toque na imagem para recortar).</p>
+          <div class="dropzone" style="max-width:460px;" data-drop-target="care">
+            <input id="careBannerFile" type="file" accept="image/*" />
+            <span class="dropzone-hint">Solte uma imagem aqui ou use Ctrl+V para abrir o recorte.</span>
+          </div>
+          <div class="banner-admin-grid" id="careBannerAdminList"></div>
+          <h3 style="font-size:0.96rem; font-weight:800; margin:18px 0 8px;">Adicionar / editar cuidado</h3>
+          <div class="form-grid">
+            <input id="careTitle" placeholder="Título do cuidado" />
+            <input id="careText" placeholder="Texto explicativo" />
+          </div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <button type="button" class="btn-primary" id="btnSaveCare">Salvar cuidado</button>
+            <button type="button" class="btn-soft" id="btnCancelCareEdit" style="display:none;">Cancelar edição</button>
+          </div>
+          <div class="admin-list" id="adminCareList"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer><span id="microGate">Raquel Nails • v3.3</span></footer>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navegação principal">
+    <button type="button" class="nav-btn active" data-tab="catalogo">Catálogo</button>
+    <button type="button" class="nav-btn" data-tab="favoritos">Favoritas</button>
+    <button type="button" class="nav-btn" data-tab="regras">Regras</button>
+    <button type="button" class="nav-btn" data-tab="cuidados">Cuidados</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <img class="modal-img" id="modalImg" alt="" />
+      <div class="modal-body">
+        <span class="tag" id="modalCat"></span>
+        <h3 id="modalTitle" style="font-size:1.2rem; font-weight:800;"></h3>
+        <p id="modalDesc" style="color:var(--muted); font-size:0.88rem; line-height:1.45;"></p>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+          <div>
+            <strong id="modalPrice" style="font-size:1.1rem; display:block;"></strong>
+            <span class="meta" id="modalCardPrice" style="display:none; margin-top:2px;"></span>
+          </div>
+          <span class="meta" id="modalTime"></span>
+        </div>
+        <button type="button" class="btn-soft" id="btnCloseModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-card">
+      <h3 id="confirmTitle" style="font-size:1.12rem; font-weight:800; color:var(--ink);">Confirmar exclusão</h3>
+      <p id="confirmMessage" style="color:var(--muted); font-size:0.88rem; line-height:1.45;">Tem certeza que deseja excluir este item? Esta ação não pode ser desfeita.</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-soft" id="btnConfirmNo">Não</button>
+        <button type="button" class="btn-danger" id="btnConfirmYes">Sim, excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cropModal" role="dialog" aria-modal="true" aria-labelledby="cropTitle">
+    <div class="crop-card">
+      <h3 id="cropTitle" style="font-size:1.08rem; font-weight:800; color:var(--ink);">Ajustar recorte</h3>
+      <div class="crop-ratio-bar" id="cropRatioBar" style="display:none;">
+        <button type="button" class="crop-ratio-btn active" data-ratio="orig">Inteira</button>
+        <button type="button" class="crop-ratio-btn" data-ratio="1">1:1</button>
+        <button type="button" class="crop-ratio-btn" data-ratio="1.3333">4:3</button>
+        <button type="button" class="crop-ratio-btn" data-ratio="0.5625">9:16</button>
+      </div>
+      <div class="crop-stage" id="cropStage">
+        <img id="cropImg" alt="Área de recorte" />
+      </div>
+      <div class="crop-zoom-row">
+        <span>Zoom</span>
+        <input type="range" id="cropZoom" min="1" max="3" step="0.02" value="1" />
+        <span id="cropZoomVal">1.0x</span>
+      </div>
+      <div class="confirm-actions">
+        <button type="button" class="btn-soft" id="btnCropCancel">Cancelar</button>
+        <button type="button" class="btn-primary" id="btnCropApply">Aplicar recorte</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox-backdrop" id="bannerLightbox" role="dialog" aria-modal="true" aria-label="Visualizar banner">
+    <img class="lightbox-img" id="bannerLightboxImg" alt="Visualização ampliada do banner" />
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAkaOS08RIZtwRCW-KuGllTTAMf0hHSZRE",
+      authDomain: "catalogo-raquel-nails.firebaseapp.com",
+      projectId: "catalogo-raquel-nails",
+      storageBucket: "catalogo-raquel-nails.firebasestorage.app",
+      messagingSenderId: "876363947962",
+      appId: "1:876363947962:web:908bb5d4d4e7ac51728783",
+      measurementId: "G-3FLVW5F7BH"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch {}
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const catalogRef = doc(db, "catalogos", "raquel-nails");
+    const imagesCol = collection(db, "catalogos", "raquel-nails", "imagens");
+
+    const CACHE_KEY = "raquel_nails_cache_v33";
+    const FAV_KEY = "raquel_nails_favs_v33";
+    const IMG_CACHE_PREFIX = "raquel_img_v33_";
+    const MAX_BANNERS = 3;
+    const IMG_REF_PREFIX = "fsimg:";
+
+    const DEFAULT_LOGO_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="2.5" width="5" height="4.5" rx="1.2" /><path d="M8 9.5h8l1.2 3.2a2 2 0 0 1 .1.7v6.1a2 2 0 0 1-2 2H8.7a2 2 0 0 1-2-2v-6.1c0-.24.04-.48.1-.7L8 9.5Z" /><path d="M7.2 15.5h9.6" /></svg>`;
+    const EYE_OPEN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    const EYE_OFF_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+
+    const DEFAULT_DATA = {
+      config: {
+        title: "Raquel Nails",
+        sub: "Catálogo visual",
+        heroText: "Acabamento limpo, tons que combinam com tudo",
+        logoUrl: "",
+        rulesBanners: [],
+        careBanners: []
+      },
+      categories: ["Alongamento", "Esmaltação em Gel", "Manutenção"],
+      services: [
+        { id: "s1", name: "Fibra de Vidro Clássica", category: "Alongamento", badge: "Mais pedido", price: 120, time: "1h30", desc: "Formato natural, resistente e com brilho duradouro.", img: "" }
+      ],
+      rules: [
+        { id: "r1", title: "Pontualidade", text: "Tolerância de 10 minutos para não atrasar os próximos atendimentos." }
+      ],
+      care: [
+        { id: "c1", title: "Óleo de cutículas", text: "Aplique diariamente para manter a flexibilidade e o brilho." }
+      ]
+    };
+
+    function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+
+    function normalizeState(raw) {
+      const base = cloneDefault();
+      if (!raw || typeof raw !== "object") return base;
+      const cfg = { ...base.config, ...(raw.config || {}) };
+      const rulesBanners = Array.isArray(cfg.rulesBanners) ? [...cfg.rulesBanners].filter(Boolean) : [];
+      if (!rulesBanners.length && cfg.rulesBannerUrl) rulesBanners.push(cfg.rulesBannerUrl);
+      const careBanners = Array.isArray(cfg.careBanners) ? [...cfg.careBanners].filter(Boolean) : [];
+      if (!careBanners.length && cfg.careBannerUrl) careBanners.push(cfg.careBannerUrl);
+      cfg.rulesBanners = rulesBanners.slice(0, MAX_BANNERS);
+      cfg.careBanners = careBanners.slice(0, MAX_BANNERS);
+      return { ...base, ...raw, config: cfg };
+    }
+
+    let state = loadCache();
+    let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    let activeCategory = "Todas";
+    let activeTab = "catalogo";
+    let currentUser = null;
+    let activeDropTarget = "svc";
+    let editingSvcId = null, editingSvcImg = "";
+    let editingRuleId = null, editingCareId = null;
+    let tempLogoUrl = "";
+    let gateClicks = 0, gateTimer = null;
+    let pendingConfirmAction = null;
+    const imageCache = new Map();
+    const pendingImageLoads = new Set();
+
+    function loadCache() {
+      try {
+        return normalizeState(JSON.parse(localStorage.getItem(CACHE_KEY)));
+      } catch {
+        return cloneDefault();
+      }
+    }
+
+    function saveCache() {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function isImgRef(val) { return typeof val === "string" && val.startsWith(IMG_REF_PREFIX); }
+    function imgRefId(val) { return val.slice(IMG_REF_PREFIX.length); }
+
+    function resolveImgSrc(val) {
+      if (!val) return "";
+      if (!isImgRef(val)) return val;
+      const id = imgRefId(val);
+      if (imageCache.has(id)) return imageCache.get(id);
+      try {
+        const cached = localStorage.getItem(IMG_CACHE_PREFIX + id);
+        if (cached) {
+          imageCache.set(id, cached);
+          return cached;
+        }
+      } catch {}
+      if (!pendingImageLoads.has(id)) {
+        pendingImageLoads.add(id);
+        getDoc(doc(imagesCol, id)).then(snap => {
+          pendingImageLoads.delete(id);
+          if (snap.exists() && snap.data().dataUrl) {
+            const dataUrl = snap.data().dataUrl;
+            imageCache.set(id, dataUrl);
+            try { localStorage.setItem(IMG_CACHE_PREFIX + id, dataUrl); } catch {}
+            renderAll();
+          }
+        }).catch(() => pendingImageLoads.delete(id));
+      }
+      return "";
+    }
+
+    async function ensureImageLoaded(val) {
+      if (!val) return "";
+      const existing = resolveImgSrc(val);
+      if (existing) return existing;
+      if (!isImgRef(val)) return val;
+      const id = imgRefId(val);
+      const snap = await getDoc(doc(imagesCol, id));
+      if (snap.exists() && snap.data().dataUrl) {
+        const dataUrl = snap.data().dataUrl;
+        imageCache.set(id, dataUrl);
+        try { localStorage.setItem(IMG_CACHE_PREFIX + id, dataUrl); } catch {}
+        return dataUrl;
+      }
+      return "";
+    }
+
+    async function storeImageInCloud(dataUrl) {
+      if (!dataUrl || isImgRef(dataUrl)) return dataUrl || "";
+      if (!currentUser) return dataUrl;
+      const id = "img_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      await setDoc(doc(imagesCol, id), { dataUrl, updatedAt: Date.now() });
+      imageCache.set(id, dataUrl);
+      try { localStorage.setItem(IMG_CACHE_PREFIX + id, dataUrl); } catch {}
+      return IMG_REF_PREFIX + id;
+    }
+
+    async function removeImageFromCloud(val) {
+      if (!isImgRef(val) || !currentUser) return;
+      const id = imgRefId(val);
+      imageCache.delete(id);
+      try { localStorage.removeItem(IMG_CACHE_PREFIX + id); } catch {}
+      try { await deleteDoc(doc(imagesCol, id)); } catch {}
+    }
+
+    let toastHideTimer = null, toastFrameTimer = null;
+    function toast(msg, duration = 2600) {
+      const el = document.getElementById("toast");
+      const ms = Math.max(2200, duration);
+      clearTimeout(toastHideTimer);
+      clearTimeout(toastFrameTimer);
+      el.textContent = msg;
+      el.classList.remove("show");
+      toastFrameTimer = setTimeout(() => {
+        el.classList.add("show");
+        toastHideTimer = setTimeout(() => el.classList.remove("show"), ms);
+      }, 25);
+    }
+
+    const cropModal = document.getElementById("cropModal");
+    const cropStage = document.getElementById("cropStage");
+    const cropImgEl = document.getElementById("cropImg");
+    const cropZoomEl = document.getElementById("cropZoom");
+    const cropZoomVal = document.getElementById("cropZoomVal");
+    const cropRatioBar = document.getElementById("cropRatioBar");
+    let cropState = null;
+
+    function updateCropTransform() {
+      if (!cropState) return;
+      const stageW = cropStage.clientWidth || 320;
+      const stageH = cropStage.clientHeight || 240;
+      const imgRatio = cropState.img.width / cropState.img.height;
+      const stageRatio = stageW / stageH;
+      let baseW, baseH;
+      if (imgRatio > stageRatio) {
+        baseW = stageW;
+        baseH = stageW / imgRatio;
+      } else {
+        baseH = stageH;
+        baseW = stageH * imgRatio;
+      }
+      cropImgEl.style.width = baseW + "px";
+      cropImgEl.style.height = baseH + "px";
+      cropImgEl.style.transform = `translate(-50%, -50%) translate(${cropState.panX}px, ${cropState.panY}px) scale(${cropState.zoom})`;
+      cropZoomVal.textContent = cropState.zoom.toFixed(2).replace(/\.00$/, ".0") + "x";
+    }
+
+    function openCropEditor(source, opts = {}) {
+      return new Promise((resolve) => {
+        const finishLoad = (dataUrl) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            const allowRatios = Boolean(opts.allowRatios);
+            const initialRatio = opts.ratio || (img.width / img.height);
+            cropState = {
+              img,
+              src: dataUrl,
+              ratio: initialRatio,
+              allowRatios,
+              zoom: 1,
+              panX: 0,
+              panY: 0,
+              maxW: opts.maxW || 960,
+              quality: opts.quality || 0.84,
+              resolve
+            };
+            document.getElementById("cropTitle").textContent = opts.title || "Ajustar recorte";
+            cropRatioBar.style.display = allowRatios ? "flex" : "none";
+            if (allowRatios) {
+              cropRatioBar.querySelectorAll(".crop-ratio-btn").forEach(b => b.classList.toggle("active", b.dataset.ratio === "orig"));
+            }
+            cropImgEl.src = dataUrl;
+            cropZoomEl.value = "1";
+            cropStage.style.aspectRatio = String(initialRatio);
+            cropModal.classList.add("open");
+            requestAnimationFrame(updateCropTransform);
+          };
+          img.onerror = () => resolve(null);
+          img.src = dataUrl;
+        };
+
+        if (typeof source === "string") {
+          if (!source) return resolve(null);
+          return finishLoad(source);
+        }
+
+        if (!source || !source.type || !source.type.startsWith("image/")) {
+          toast("Selecione ou cole um arquivo de imagem válido.", 2400);
+          return resolve(null);
+        }
+        const reader = new FileReader();
+        reader.onload = () => finishLoad(reader.result);
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(source);
+      });
+    }
+
+    cropZoomEl.oninput = () => {
+      if (!cropState) return;
+      cropState.zoom = Number(cropZoomEl.value || 1);
+      updateCropTransform();
+    };
+
+    cropRatioBar.querySelectorAll(".crop-ratio-btn").forEach(btn => {
+      btn.onclick = () => {
+        if (!cropState) return;
+        cropRatioBar.querySelectorAll(".crop-ratio-btn").forEach(b => b.classList.toggle("active", b === btn));
+        cropState.ratio = btn.dataset.ratio === "orig" ? (cropState.img.width / cropState.img.height) : Number(btn.dataset.ratio);
+        cropState.panX = 0; cropState.panY = 0; cropState.zoom = 1;
+        cropZoomEl.value = "1";
+        cropStage.style.aspectRatio = String(cropState.ratio);
+        requestAnimationFrame(updateCropTransform);
+      };
+    });
+
+    let cropDrag = null;
+    cropStage.addEventListener("pointerdown", e => {
+      if (!cropState) return;
+      cropDrag = { x: e.clientX, y: e.clientY, startPanX: cropState.panX, startPanY: cropState.panY };
+      cropStage.setPointerCapture(e.pointerId);
+    });
+    cropStage.addEventListener("pointermove", e => {
+      if (!cropDrag || !cropState) return;
+      cropState.panX = cropDrag.startPanX + (e.clientX - cropDrag.x);
+      cropState.panY = cropDrag.startPanY + (e.clientY - cropDrag.y);
+      updateCropTransform();
+    });
+    cropStage.addEventListener("pointerup", () => { cropDrag = null; });
+
+    document.getElementById("btnCropCancel").onclick = () => {
+      const res = cropState?.resolve;
+      cropState = null;
+      cropModal.classList.remove("open");
+      if (res) res(null);
+    };
+
+    document.getElementById("btnCropApply").onclick = () => {
+      if (!cropState) return;
+      const { img, ratio, zoom, panX, panY, maxW, quality, resolve } = cropState;
+      const stageW = cropStage.clientWidth || 320;
+      const stageH = cropStage.clientHeight || 240;
+      const imgRatio = img.width / img.height;
+      const stageRatio = stageW / stageH;
+      let baseW, baseH;
+      if (imgRatio > stageRatio) { baseW = stageW; baseH = stageW / imgRatio; }
+      else { baseH = stageH; baseW = stageH * imgRatio; }
+
+      const outW = Math.min(maxW, Math.max(240, Math.round(ratio >= 1 ? maxW : maxW * ratio)));
+      const outH = Math.round(outW / ratio);
+      const canvas = document.createElement("canvas");
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext("2d");
+      const scaleX = outW / stageW;
+      const scaleY = outH / stageH;
+      ctx.save();
+      ctx.translate(outW / 2 + panX * scaleX, outH / 2 + panY * scaleY);
+      ctx.scale(zoom, zoom);
+      ctx.drawImage(img, -(baseW * scaleX) / 2, -(baseH * scaleY) / 2, baseW * scaleX, baseH * scaleY);
+      ctx.restore();
+
+      const dataUrl = canvas.toDataURL("image/jpeg", quality);
+      cropState = null;
+      cropModal.classList.remove("open");
+      resolve(dataUrl);
+    };
+
+    function moveArrayItem(list, fromIdx, toIdx) {
+      if (!Array.isArray(list) || fromIdx === toIdx) return list;
+      if (fromIdx < 0 || toIdx < 0 || fromIdx >= list.length || toIdx >= list.length) return list;
+      const copy = [...list];
+      const [moved] = copy.splice(fromIdx, 1);
+      copy.splice(toIdx, 0, moved);
+      return copy;
+    }
+
+    function bindDragReorder(container, selector, onReorder) {
+      let dragFrom = null;
+      container.querySelectorAll(selector).forEach(el => {
+        el.setAttribute("draggable", "true");
+        el.addEventListener("dragstart", e => {
+          dragFrom = Number(el.dataset.idx);
+          el.classList.add("dragging");
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", String(dragFrom));
+          }
+        });
+        el.addEventListener("dragend", () => {
+          el.classList.remove("dragging");
+          container.querySelectorAll(".drag-over").forEach(x => x.classList.remove("drag-over"));
+          dragFrom = null;
+        });
+        el.addEventListener("dragover", e => {
+          e.preventDefault();
+          if (dragFrom === null || Number(el.dataset.idx) === dragFrom) return;
+          el.classList.add("drag-over");
+        });
+        el.addEventListener("dragleave", () => el.classList.remove("drag-over"));
+        el.addEventListener("drop", async e => {
+          e.preventDefault();
+          el.classList.remove("drag-over");
+          const toIdx = Number(el.dataset.idx);
+          if (dragFrom === null || dragFrom === toIdx) return;
+          await onReorder(dragFrom, toIdx);
+          dragFrom = null;
+        });
+      });
+    }
+
+    document.getElementById("bannerLightbox").onclick = () => document.getElementById("bannerLightbox").classList.remove("open");
+
+    function openConfirmModal(title, message, onConfirm, confirmLabel = "Sim, excluir") {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      document.getElementById("btnConfirmYes").textContent = confirmLabel;
+      pendingConfirmAction = onConfirm;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      document.getElementById("confirmModal").classList.remove("open");
+    }
+
+    document.getElementById("btnConfirmNo").onclick = closeConfirmModal;
+    document.getElementById("confirmModal").onclick = e => { if (e.target.id === "confirmModal") closeConfirmModal(); };
+    document.getElementById("btnConfirmYes").onclick = async () => {
+      const action = pendingConfirmAction;
+      closeConfirmModal();
+      if (typeof action === "function") await action();
+    };
+
+    function clearAdminCredentials() {
+      const emailEl = document.getElementById("adminEmail");
+      const passEl = document.getElementById("adminPass");
+      const eyeBtn = document.getElementById("btnTogglePass");
+      emailEl.value = ""; passEl.value = ""; passEl.type = "password";
+      eyeBtn.innerHTML = EYE_OPEN_SVG;
+      eyeBtn.setAttribute("aria-label", "Mostrar senha");
+    }
+
+    const eyeBtnEl = document.getElementById("btnTogglePass");
+    eyeBtnEl.innerHTML = EYE_OPEN_SVG;
+    eyeBtnEl.onclick = () => {
+      const passEl = document.getElementById("adminPass");
+      const show = passEl.type === "password";
+      passEl.type = show ? "text" : "password";
+      eyeBtnEl.innerHTML = show ? EYE_OFF_SVG : EYE_OPEN_SVG;
+      eyeBtnEl.setAttribute("aria-label", show ? "Ocultar senha" : "Mostrar senha");
+    };
+
+    async function persistCloud(successMsg = "Alteração salva na nuvem!") {
+      saveCache();
+      if (!currentUser) {
+        toast("Salvo no cache local. Faça login para publicar na nuvem.");
+        return;
+      }
+      try {
+        document.getElementById("syncStatus").textContent = "Salvando...";
+        await setDoc(catalogRef, state, { merge: true });
+        document.getElementById("syncStatus").textContent = "Nuvem ao vivo";
+        toast(successMsg, 2600);
+      } catch (err) {
+        document.getElementById("syncStatus").textContent = "Erro ao salvar";
+        toast("Erro no Firestore: " + (err.code || err.message), 3200);
+      }
+    }
+
+    function renderAll() {
+      const cfg = state.config;
+      document.getElementById("brandTitle").textContent = cfg.title || "Raquel Nails";
+      document.getElementById("brandSub").textContent = cfg.sub || "Catálogo visual";
+      document.getElementById("heroText").textContent = cfg.heroText || "";
+
+      const logoSrc = resolveImgSrc(cfg.logoUrl);
+      document.getElementById("brandAvatar").innerHTML = logoSrc ? `<img src="${logoSrc}" alt="Logo" />` : DEFAULT_LOGO_SVG;
+
+      renderPills();
+      renderCatalog();
+      renderFavorites();
+      renderGuides("rulesListClient", state.rules);
+      renderGuides("careListClient", state.care);
+      renderBannerGallery("rulesBannerView", cfg.rulesBanners, "Banner de regras");
+      renderBannerGallery("careBannerView", cfg.careBanners, "Banner de cuidados");
+      if (currentUser) renderAdmin();
+    }
+
+    function renderBannerGallery(wrapId, banners, altLabel) {
+      const wrap = document.getElementById(wrapId);
+      const list = Array.isArray(banners) ? banners.filter(Boolean).slice(0, MAX_BANNERS) : [];
+      wrap.classList.remove("has-img", "count-2", "count-3");
+      if (!list.length) { wrap.innerHTML = ""; return; }
+      wrap.classList.add("has-img");
+      if (list.length === 2) wrap.classList.add("count-2");
+      if (list.length >= 3) wrap.classList.add("count-3");
+      wrap.innerHTML = list.map((url, idx) => {
+        const src = resolveImgSrc(url);
+        return `<div class="info-banner-card" data-zoom-src="${src}">${src ? `<img src="${src}" alt="${altLabel} ${idx + 1}" loading="lazy" />` : `<span class="meta">Carregando imagem...</span>`}</div>`;
+      }).join("");
+      wrap.querySelectorAll("[data-zoom-src]").forEach(card => {
+        card.onclick = () => {
+          if (!card.dataset.zoomSrc) return;
+          document.getElementById("bannerLightboxImg").src = card.dataset.zoomSrc;
+          document.getElementById("bannerLightbox").classList.add("open");
+        };
+      });
+    }
+
+    function renderPills() {
+      const cats = ["Todas", ...(state.categories || [])];
+      const box = document.getElementById("categoryPills");
+      box.innerHTML = cats.map(c => `<button type="button" class="pill ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+      box.querySelectorAll(".pill").forEach(btn => btn.onclick = () => { activeCategory = btn.dataset.cat; renderPills(); renderCatalog(); });
+    }
+
+    function cardHTML(svc) {
+      const isFav = favorites.includes(svc.id);
+      const cashNum = Number(svc.price || 0);
+      const cardPriceNum = Number(svc.cardPrice || 0);
+      const price = cashNum.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      const cardPriceHtml = cardPriceNum > 0 ? `<div class="meta">Cartão: ${cardPriceNum.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</div>` : "";
+      const imgSrc = resolveImgSrc(svc.img);
+      return `
+        <article class="card" data-id="${svc.id}">
+          <div class="thumb-wrap">
+            ${imgSrc ? `<img src="${imgSrc}" alt="${svc.name}" loading="lazy" />` : ""}
+            ${svc.badge ? `<span class="badge">${svc.badge}</span>` : ""}
+            <button type="button" class="fav-btn ${isFav ? "active" : ""}" data-fav="${svc.id}" aria-label="Favoritar">♥</button>
+          </div>
+          <div class="card-body">
+            <span class="tag">${svc.category || ""}</span>
+            <h3 class="card-title">${svc.name}</h3>
+            <p class="card-desc">${svc.desc || ""}</p>
+            <div class="card-foot">
+              <div><span class="price-label">À vista</span><span class="price">${price}</span></div>
+              <span class="meta">${svc.time || ""}</span>
+            </div>
+            ${cardPriceHtml}
+          </div>
+        </article>`;
+    }
+
+    function bindCardEvents(container) {
+      container.querySelectorAll(".fav-btn").forEach(btn => btn.onclick = e => {
+        e.stopPropagation();
+        const id = btn.dataset.fav;
+        favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
+        localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+        renderCatalog();
+        renderFavorites();
+      });
+      container.querySelectorAll(".card").forEach(card => card.onclick = async () => {
+        const svc = state.services.find(s => s.id === card.dataset.id);
+        if (!svc) return;
+        const imgSrc = await ensureImageLoaded(svc.img);
+        document.getElementById("modalImg").src = imgSrc || "";
+        document.getElementById("modalCat").textContent = svc.category || "";
+        document.getElementById("modalTitle").textContent = svc.name;
+        document.getElementById("modalDesc").textContent = svc.desc || "";
+        document.getElementById("modalPrice").textContent = "À vista: " + Number(svc.price || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        document.getElementById("modalTime").textContent = svc.time || "";
+        const modalCardEl = document.getElementById("modalCardPrice");
+        const cardPriceNum = Number(svc.cardPrice || 0);
+        if (cardPriceNum > 0) {
+          modalCardEl.textContent = "No cartão: " + cardPriceNum.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+          modalCardEl.style.display = "block";
+        } else {
+          modalCardEl.textContent = "";
+          modalCardEl.style.display = "none";
+        }
+        document.getElementById("detailModal").classList.add("open");
+      });
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = (state.services || []).filter(s => {
+        const matchCat = activeCategory === "Todas" || s.category === activeCategory;
+        const matchQ = !q || [s.name, s.category, s.badge, s.desc].some(v => (v || "").toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+      const grid = document.getElementById("catalogGrid");
+      grid.innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty">Nenhum serviço encontrado.</div>`;
+      bindCardEvents(grid);
+    }
+
+    function renderFavorites() {
+      const list = (state.services || []).filter(s => favorites.includes(s.id));
+      document.getElementById("favCount").textContent = list.length;
+      const grid = document.getElementById("favoritesGrid");
+      grid.innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty">Nenhuma favorita ainda.</div>`;
+      bindCardEvents(grid);
+    }
+
+    function renderGuides(id, items) {
+      document.getElementById(id).innerHTML = (items || []).map(i => `<div class="guide-card"><h3>${i.title}</h3><p>${i.text}</p></div>`).join("");
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const isOwner = tab === "dono";
+      document.body.classList.toggle("admin-open", isOwner);
+      document.getElementById("bottomNav").classList.toggle("hidden", isOwner);
+      document.getElementById("clientHero").style.display = isOwner ? "none" : "flex";
+      document.getElementById("view-catalogo").style.display = tab === "catalogo" ? "block" : "none";
+      ["favoritos", "regras", "cuidados", "dono"].forEach(t => document.getElementById("view-" + t).classList.toggle("active", t === tab));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+    document.getElementById("searchInput").oninput = renderCatalog;
+    document.getElementById("btnCloseModal").onclick = () => document.getElementById("detailModal").classList.remove("open");
+    document.getElementById("detailModal").onclick = e => { if (e.target.id === "detailModal") e.currentTarget.classList.remove("open"); };
+
+    document.getElementById("microGate").onclick = () => {
+      gateClicks++;
+      clearTimeout(gateTimer);
+      gateTimer = setTimeout(() => gateClicks = 0, 1800);
+      if (gateClicks >= 5) { gateClicks = 0; switchTab("dono"); }
+    };
+
+    document.getElementById("btnLogin").onclick = async () => {
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPass").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        toast("Login realizado!", 2400);
+      } catch (err) {
+        toast("Falha no login: " + (err.code || err.message), 3000);
+      }
+    };
+
+    document.getElementById("adminEmail").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("adminPass").focus();
+      }
+    });
+
+    document.getElementById("adminPass").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("btnLogin").click();
+      }
+    });
+
+    document.getElementById("btnExitOwner").onclick = async () => {
+      clearAdminCredentials();
+      if (currentUser) await signOut(auth);
+      switchTab("catalogo");
+    };
+
+    onAuthStateChanged(auth, user => {
+      currentUser = user;
+      if (!user) clearAdminCredentials();
+      document.getElementById("ownerLoginBox").style.display = user ? "none" : "block";
+      document.getElementById("ownerPanel").style.display = user ? "block" : "none";
+      document.getElementById("adminAuthStatus").textContent = user ? `Logado como ${user.email}` : "Acesso restrito via Firebase Authentication.";
+      if (user) renderAdmin();
+    });
+
+    async function reeditBannerImage(idx, currentSrc, kind) {
+      const dataUrl = await openCropEditor(currentSrc, {
+        title: kind === "rules" ? "Reenquadrar banner de Regras" : "Reenquadrar banner de Cuidados",
+        allowRatios: true,
+        maxW: 1080,
+        quality: 0.82
+      });
+      if (!dataUrl) return;
+      const stored = await storeImageInCloud(dataUrl);
+      if (kind === "rules") {
+        const old = state.config.rulesBanners[idx];
+        state.config.rulesBanners = state.config.rulesBanners.map((item, i) => i === idx ? stored : item);
+        if (old && old !== stored) await removeImageFromCloud(old);
+      } else {
+        const old = state.config.careBanners[idx];
+        state.config.careBanners = state.config.careBanners.map((item, i) => i === idx ? stored : item);
+        if (old && old !== stored) await removeImageFromCloud(old);
+      }
+      await persistCloud("Recorte do banner atualizado e salvo!");
+    }
+
+    function renderBannerAdminList(containerId, countId, fileInputId, banners, kind, label) {
+      const list = Array.isArray(banners) ? banners.slice(0, MAX_BANNERS) : [];
+      document.getElementById(countId).textContent = list.length;
+      const inputEl = document.getElementById(fileInputId);
+      inputEl.disabled = list.length >= MAX_BANNERS;
+      const box = document.getElementById(containerId);
+      if (!list.length) {
+        box.innerHTML = `<div class="meta" style="padding:4px 2px;">Nenhuma imagem adicionada ainda.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((url, idx) => `
+        <div class="banner-admin-item draggable-item" data-idx="${idx}">
+          <img src="${resolveImgSrc(url)}" alt="${label} ${idx + 1}" data-edit-banner="${kind}" data-banner-idx="${idx}" title="Clique para recortar novamente" />
+          <div class="banner-admin-item-foot">
+            <span class="meta"><span class="drag-handle" aria-hidden="true">⋮⋮</span> Imagem ${idx + 1}</span>
+            <button type="button" class="btn-danger" data-del-banner="${kind}" data-banner-idx="${idx}" style="padding:5px 10px; font-size:0.72rem;">Remover</button>
+          </div>
+        </div>`).join("");
+
+      bindDragReorder(box, ".banner-admin-item", async (from, to) => {
+        if (kind === "rules") state.config.rulesBanners = moveArrayItem(state.config.rulesBanners, from, to);
+        else state.config.careBanners = moveArrayItem(state.config.careBanners, from, to);
+        await persistCloud("Ordem dos banners salva na nuvem!");
+      });
+
+      box.querySelectorAll("[data-edit-banner]").forEach(img => img.onclick = async () => {
+        const idx = Number(img.dataset.bannerIdx);
+        const currentRef = list[idx];
+        const currentSrc = resolveImgSrc(currentRef) || (isImgRef(currentRef) ? await ensureImageLoaded(currentRef) : currentRef);
+        if (!currentSrc) return toast("Imagem ainda carregando, tente novamente.", 2200);
+        await reeditBannerImage(idx, currentSrc, kind);
+      });
+
+      box.querySelectorAll("[data-del-banner]").forEach(btn => btn.onclick = () => {
+        const idx = Number(btn.dataset.bannerIdx);
+        openConfirmModal(
+          "Remover imagem",
+          `Tem certeza que deseja remover a imagem ${idx + 1} de ${label}? Esta ação não pode ser desfeita.`,
+          async () => {
+            if (kind === "rules") {
+              const removed = state.config.rulesBanners[idx];
+              state.config.rulesBanners = state.config.rulesBanners.filter((_, i) => i !== idx);
+              await removeImageFromCloud(removed);
+            } else {
+              const removed = state.config.careBanners[idx];
+              state.config.careBanners = state.config.careBanners.filter((_, i) => i !== idx);
+              await removeImageFromCloud(removed);
+            }
+            await persistCloud("Imagem removida e alteração salva!");
+          },
+          "Sim, remover"
+        );
+      });
+    }
+
+    function renderAdmin() {
+      const cfg = state.config;
+      document.getElementById("cfgTitle").value = cfg.title || "";
+      document.getElementById("cfgSub").value = cfg.sub || "";
+      document.getElementById("cfgHeroText").value = cfg.heroText || "";
+      const logoBox = document.getElementById("logoPreviewBox");
+      const logoImg = document.getElementById("logoPreviewImg");
+      const activeLogo = tempLogoUrl || resolveImgSrc(cfg.logoUrl) || "";
+      if (activeLogo) {
+        logoImg.src = activeLogo;
+        logoBox.classList.add("show", "editable-img");
+      } else {
+        logoImg.removeAttribute("src");
+        logoBox.classList.remove("show", "editable-img");
+      }
+      document.getElementById("svcCat").innerHTML = (state.categories || []).map(c => `<option value="${c}">${c}</option>`).join("");
+      const catListEl = document.getElementById("catManageList");
+      const cats = state.categories || [];
+      catListEl.innerHTML = cats.map((c, idx) => `
+        <span class="cat-chip-edit draggable-item" data-idx="${idx}">
+          <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+          <span>${c}</span>
+          <button type="button" class="cat-remove-btn" data-del-cat="${c}">×</button>
+        </span>`).join("");
+
+      bindDragReorder(catListEl, ".cat-chip-edit", async (from, to) => {
+        state.categories = moveArrayItem(state.categories, from, to);
+        await persistCloud("Ordem das categorias salva na nuvem!");
+      });
+      document.querySelectorAll("[data-del-cat]").forEach(btn => btn.onclick = () => {
+        const cat = btn.dataset.delCat;
+        openConfirmModal(
+          "Remover categoria",
+          `Tem certeza que deseja remover a categoria "${cat}"?`,
+          async () => {
+            state.categories = state.categories.filter(c => c !== cat);
+            await persistCloud("Categoria removida e alteração salva!");
+          },
+          "Sim, remover"
+        );
+      });
+
+      document.getElementById("adminSvcCount").textContent = state.services.length;
+      const svcListEl = document.getElementById("adminServiceList");
+      svcListEl.innerHTML = state.services.map((s, idx) => {
+        const cardInfo = Number(s.cardPrice || 0) > 0 ? ` • Cartão: R$ ${Number(s.cardPrice).toFixed(2)}` : "";
+        const thumbSrc = resolveImgSrc(s.img);
+        return `
+        <div class="admin-item draggable-item" data-idx="${idx}"><div class="admin-item-row">
+          <div class="admin-item-info">
+            <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+            ${thumbSrc ? `<img class="admin-thumb" src="${thumbSrc}" />` : ""}
+            <div><strong>${s.name}</strong><div class="meta">${s.category} • À vista: R$ ${Number(s.price || 0).toFixed(2)}${cardInfo}</div></div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="btn-soft" data-edit-svc="${s.id}">Editar</button>
+            <button type="button" class="btn-danger" data-del-svc="${s.id}">Excluir</button>
+          </div>
+        </div></div>`;
+      }).join("");
+
+      bindDragReorder(svcListEl, ".admin-item", async (from, to) => {
+        state.services = moveArrayItem(state.services, from, to);
+        await persistCloud("Ordem dos serviços salva na nuvem!");
+      });
+
+      document.querySelectorAll("[data-edit-svc]").forEach(b => b.onclick = async () => {
+        const s = state.services.find(x => x.id === b.dataset.editSvc);
+        if (!s) return;
+        editingSvcId = s.id;
+        editingSvcImg = s.img ? (await ensureImageLoaded(s.img)) : "";
+        document.getElementById("svcFormHeading").textContent = "Editando serviço";
+        document.getElementById("svcName").value = s.name;
+        document.getElementById("svcCat").value = s.category;
+        document.getElementById("svcBadge").value = s.badge || "";
+        document.getElementById("svcPrice").value = s.price || "";
+        document.getElementById("svcCardPrice").value = s.cardPrice || "";
+        document.getElementById("svcTime").value = s.time || "";
+        document.getElementById("svcDesc").value = s.desc || "";
+        document.getElementById("btnCancelSvcEdit").style.display = "inline-block";
+        document.getElementById("btnRemoveSvcImg").style.display = editingSvcImg ? "inline-block" : "none";
+        const prevBox = document.getElementById("svcPreviewBox");
+        if (editingSvcImg) {
+          document.getElementById("svcPreviewImg").src = editingSvcImg;
+          prevBox.classList.add("show", "editable-img");
+        } else {
+          prevBox.classList.remove("show", "editable-img");
+        }
+        document.querySelector('[data-subview="add-svc"]').click();
+      });
+
+      document.querySelectorAll("[data-del-svc]").forEach(b => b.onclick = () => {
+        const svc = state.services.find(x => x.id === b.dataset.delSvc);
+        if (!svc) return;
+        openConfirmModal(
+          "Excluir serviço",
+          `Tem certeza que deseja excluir o serviço "${svc.name}"? Esta ação não pode ser desfeita.`,
+          async () => {
+            state.services = state.services.filter(x => x.id !== svc.id);
+            await removeImageFromCloud(svc.img);
+            await persistCloud("Serviço excluído e alteração salva!");
+          }
+        );
+      });
+
+      renderBannerAdminList("rulesBannerAdminList", "rulesBannerCount", "rulesBannerFile", cfg.rulesBanners, "rules", "Regras");
+      renderBannerAdminList("careBannerAdminList", "careBannerCount", "careBannerFile", cfg.careBanners, "care", "Cuidados");
+      renderGuideAdmin("adminRulesList", state.rules, "rule");
+      renderGuideAdmin("adminCareList", state.care, "care");
+    }
+
+    function renderGuideAdmin(elId, list, kind) {
+      const container = document.getElementById(elId);
+      container.innerHTML = (list || []).map((i, idx) => `
+        <div class="admin-item draggable-item" data-idx="${idx}"><div class="admin-item-row">
+          <div class="admin-item-info">
+            <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+            <div><strong>${i.title}</strong><div class="meta">${i.text}</div></div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="btn-soft" data-edit-${kind}="${i.id}">Editar</button>
+            <button type="button" class="btn-danger" data-del-${kind}="${i.id}">Excluir</button>
+          </div>
+        </div></div>`).join("");
+
+      bindDragReorder(container, ".admin-item", async (from, to) => {
+        if (kind === "rule") state.rules = moveArrayItem(state.rules, from, to);
+        else state.care = moveArrayItem(state.care, from, to);
+        await persistCloud(kind === "rule" ? "Ordem das regras salva na nuvem!" : "Ordem dos cuidados salva na nuvem!");
+      });
+
+      container.querySelectorAll(`[data-edit-${kind}]`).forEach(b => b.onclick = () => {
+        const item = list.find(x => x.id === b.dataset[`edit${kind[0].toUpperCase() + kind.slice(1)}`]);
+        if (!item) return;
+        if (kind === "rule") { editingRuleId = item.id; document.getElementById("ruleTitle").value = item.title; document.getElementById("ruleText").value = item.text; document.getElementById("btnCancelRuleEdit").style.display = "inline-block"; }
+        else { editingCareId = item.id; document.getElementById("careTitle").value = item.title; document.getElementById("careText").value = item.text; document.getElementById("btnCancelCareEdit").style.display = "inline-block"; }
+      });
+      container.querySelectorAll(`[data-del-${kind}]`).forEach(b => b.onclick = () => {
+        const id = kind === "rule" ? b.dataset.delRule : b.dataset.delCare;
+        const item = list.find(x => x.id === id);
+        if (!item) return;
+        const label = kind === "rule" ? "regra" : "cuidado";
+        openConfirmModal(
+          `Excluir ${label}`,
+          `Tem certeza que deseja excluir "${item.title}"? Esta ação não pode ser desfeita.`,
+          async () => {
+            if (kind === "rule") state.rules = state.rules.filter(x => x.id !== id);
+            else state.care = state.care.filter(x => x.id !== id);
+            await persistCloud(`${label[0].toUpperCase() + label.slice(1)} excluído(a) e alteração salva!`);
+          }
+        );
+      });
+    }
+
+    document.querySelectorAll(".capsule-btn").forEach(btn => btn.onclick = () => {
+      document.querySelectorAll(".capsule-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".admin-subview").forEach(v => v.classList.toggle("active", v.id === "subview-" + btn.dataset.subview));
+      if (btn.dataset.subview === "add-svc") activeDropTarget = "svc";
+      if (btn.dataset.subview === "manage-rules") activeDropTarget = "rules";
+      if (btn.dataset.subview === "manage-care") activeDropTarget = "care";
+    });
+
+    async function handleLogoFile(file) {
+      const dataUrl = await openCropEditor(file, { title: "Recortar Logo (1:1)", ratio: 1, maxW: 400, quality: 0.86 });
+      if (!dataUrl) return;
+      tempLogoUrl = dataUrl;
+      document.getElementById("logoPreviewImg").src = tempLogoUrl;
+      document.getElementById("logoPreviewBox").classList.add("show", "editable-img");
+      toast("Logo recortada. Clique em Salvar dados gerais.", 2400);
+    }
+
+    async function handleSvcFile(file) {
+      const dataUrl = await openCropEditor(file, { title: "Recortar foto do serviço (4:3)", ratio: 4 / 3, maxW: 960, quality: 0.82 });
+      if (!dataUrl) return;
+      editingSvcImg = dataUrl;
+      document.getElementById("svcPreviewImg").src = editingSvcImg;
+      document.getElementById("svcPreviewBox").classList.add("show", "editable-img");
+      document.getElementById("btnRemoveSvcImg").style.display = "inline-block";
+      toast("Foto recortada. Clique em Salvar serviço.", 2400);
+    }
+
+    async function handleBannerFile(file, kind) {
+      const currentList = kind === "rules" ? state.config.rulesBanners : state.config.careBanners;
+      if (currentList.length >= MAX_BANNERS) return toast("Limite de 3 imagens atingido.", 2400);
+      const dataUrl = await openCropEditor(file, {
+        title: kind === "rules" ? "Recortar banner de Regras" : "Recortar banner de Cuidados",
+        allowRatios: true,
+        maxW: 1080,
+        quality: 0.82
+      });
+      if (!dataUrl) return;
+      const stored = await storeImageInCloud(dataUrl);
+      if (kind === "rules") state.config.rulesBanners = [...state.config.rulesBanners, stored];
+      else state.config.careBanners = [...state.config.careBanners, stored];
+      await persistCloud(kind === "rules" ? "Banner de regras salvo!" : "Banner de cuidados salvo!");
+    }
+
+    async function dispatchImageInput(target, file) {
+      if (!file || !file.type || !file.type.startsWith("image/")) return;
+      if (target === "logo") await handleLogoFile(file);
+      else if (target === "svc") await handleSvcFile(file);
+      else if (target === "rules") await handleBannerFile(file, "rules");
+      else if (target === "care") await handleBannerFile(file, "care");
+    }
+
+    document.getElementById("logoFile").onchange = async e => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (file) await handleLogoFile(file);
+    };
+
+    document.getElementById("logoPreviewImg").onclick = async () => {
+      const currentSrc = tempLogoUrl || resolveImgSrc(state.config.logoUrl);
+      if (!currentSrc) return;
+      const dataUrl = await openCropEditor(currentSrc, { title: "Reenquadrar Logo (1:1)", ratio: 1, maxW: 400, quality: 0.86 });
+      if (!dataUrl) return;
+      tempLogoUrl = dataUrl;
+      document.getElementById("logoPreviewImg").src = tempLogoUrl;
+      document.getElementById("logoPreviewBox").classList.add("show", "editable-img");
+      toast("Logo reenquadrada. Clique em Salvar dados gerais.", 2400);
+    };
+
+    document.getElementById("btnRemoveLogo").onclick = () => {
+      openConfirmModal(
+        "Remover logo",
+        "Tem certeza que deseja remover a logo personalizada e voltar para o ícone padrão de esmalte?",
+        async () => {
+          const old = state.config.logoUrl;
+          tempLogoUrl = "";
+          state.config.logoUrl = "";
+          document.getElementById("logoFile").value = "";
+          await removeImageFromCloud(old);
+          await persistCloud("Logo removida e alteração salva!");
+        },
+        "Sim, remover"
+      );
+    };
+
+    document.getElementById("btnSaveCfg").onclick = async () => {
+      state.config.title = document.getElementById("cfgTitle").value.trim() || "Raquel Nails";
+      state.config.sub = document.getElementById("cfgSub").value.trim() || "Catálogo visual";
+      state.config.heroText = document.getElementById("cfgHeroText").value.trim();
+      if (tempLogoUrl) {
+        const old = state.config.logoUrl;
+        state.config.logoUrl = await storeImageInCloud(tempLogoUrl);
+        if (old && old !== state.config.logoUrl) await removeImageFromCloud(old);
+        tempLogoUrl = "";
+        document.getElementById("logoFile").value = "";
+      }
+      await persistCloud("Dados gerais salvos!");
+    };
+
+    document.getElementById("btnAddCat").onclick = async () => {
+      const name = document.getElementById("newCatName").value.trim();
+      if (!name || state.categories.includes(name)) return;
+      state.categories.push(name);
+      document.getElementById("newCatName").value = "";
+      await persistCloud("Categoria salva!");
+    };
+
+    document.getElementById("svcFile").onchange = async e => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (file) await handleSvcFile(file);
+    };
+
+    document.getElementById("svcPreviewImg").onclick = async () => {
+      const currentSrc = resolveImgSrc(editingSvcImg);
+      if (!currentSrc) return;
+      const dataUrl = await openCropEditor(currentSrc, { title: "Reenquadrar foto do serviço (4:3)", ratio: 4 / 3, maxW: 960, quality: 0.82 });
+      if (!dataUrl) return;
+      editingSvcImg = dataUrl;
+      document.getElementById("svcPreviewImg").src = editingSvcImg;
+      document.getElementById("svcPreviewBox").classList.add("show", "editable-img");
+      document.getElementById("btnRemoveSvcImg").style.display = "inline-block";
+      toast("Foto reenquadrada. Clique em Salvar serviço.", 2400);
+    };
+
+    document.getElementById("btnRemoveSvcImg").onclick = () => {
+      editingSvcImg = "";
+      document.getElementById("svcPreviewBox").classList.remove("show", "editable-img");
+      toast("Imagem removida do rascunho.", 2200);
+    };
+
+    document.getElementById("btnSaveSvc").onclick = async () => {
+      const name = document.getElementById("svcName").value.trim();
+      if (!name) return toast("Informe o nome do serviço.", 2400);
+      const isEdit = Boolean(editingSvcId);
+      const prevSvc = isEdit ? state.services.find(s => s.id === editingSvcId) : null;
+      const storedImg = editingSvcImg ? await storeImageInCloud(editingSvcImg) : "";
+      if (prevSvc?.img && prevSvc.img !== storedImg) await removeImageFromCloud(prevSvc.img);
+      const payload = {
+        id: editingSvcId || "s_" + Date.now(),
+        name,
+        category: document.getElementById("svcCat").value || state.categories[0] || "Geral",
+        badge: document.getElementById("svcBadge").value.trim(),
+        price: Number(document.getElementById("svcPrice").value || 0),
+        cardPrice: Number(document.getElementById("svcCardPrice").value || 0),
+        time: document.getElementById("svcTime").value.trim(),
+        desc: document.getElementById("svcDesc").value.trim(),
+        img: storedImg
+      };
+      if (editingSvcId) state.services = state.services.map(s => s.id === editingSvcId ? payload : s);
+      else state.services.unshift(payload);
+      editingSvcId = null; editingSvcImg = "";
+      ["svcName", "svcBadge", "svcPrice", "svcCardPrice", "svcTime", "svcDesc", "svcFile"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("svcPreviewBox").classList.remove("show", "editable-img");
+      document.getElementById("btnCancelSvcEdit").style.display = "none";
+      document.getElementById("svcFormHeading").textContent = "Adicionar novo serviço";
+      await persistCloud(isEdit ? "Serviço atualizado e salvo!" : "Serviço salvo!");
+    };
+
+    document.getElementById("btnCancelSvcEdit").onclick = () => { editingSvcId = null; editingSvcImg = ""; document.getElementById("btnCancelSvcEdit").style.display = "none"; };
+    document.getElementById("btnResetDemo").onclick = () => {
+      openConfirmModal(
+        "Restaurar exemplos",
+        "Tem certeza que deseja restaurar os dados de exemplo? Seus serviços, regras e banners atuais serão substituídos.",
+        async () => { state = cloneDefault(); await persistCloud("Exemplos restaurados e salvos!"); },
+        "Sim, restaurar"
+      );
+    };
+
+    document.getElementById("rulesBannerFile").onchange = async e => {
+      const file = e.target.files[0]; e.target.value = "";
+      if (file) await handleBannerFile(file, "rules");
+    };
+    document.getElementById("careBannerFile").onchange = async e => {
+      const file = e.target.files[0]; e.target.value = "";
+      if (file) await handleBannerFile(file, "care");
+    };
+
+    document.querySelectorAll(".dropzone[data-drop-target]").forEach(zone => {
+      const target = zone.dataset.dropTarget;
+      zone.addEventListener("pointerdown", () => { activeDropTarget = target; });
+      zone.addEventListener("dragover", e => { e.preventDefault(); activeDropTarget = target; zone.classList.add("drag-active"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("drag-active"));
+      zone.addEventListener("drop", async e => {
+        e.preventDefault(); zone.classList.remove("drag-active");
+        const file = e.dataTransfer?.files?.[0];
+        if (file) { await dispatchImageInput(target, file); return; }
+        const uri = e.dataTransfer?.getData("text/uri-list") || e.dataTransfer?.getData("text/plain") || "";
+        if (/^https?:\/\//i.test(uri.trim())) {
+          try {
+            const resp = await fetch(uri.trim());
+            const blob = await resp.blob();
+            if (blob.type.startsWith("image/")) await dispatchImageInput(target, new File([blob], "imagem.jpg", { type: blob.type }));
+          } catch { toast("Não foi possível baixar a imagem arrastada. Tente salvar ou usar Ctrl+V.", 3000); }
+        }
+      });
+    });
+
+    window.addEventListener("paste", async e => {
+      if (!currentUser || activeTab !== "dono" || cropModal.classList.contains("open")) return;
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          if (file) { e.preventDefault(); await dispatchImageInput(activeDropTarget, file); break; }
+        }
+      }
+    });
+
+    document.getElementById("btnSaveRule").onclick = async () => {
+      const title = document.getElementById("ruleTitle").value.trim();
+      const text = document.getElementById("ruleText").value.trim();
+      if (!title || !text) return;
+      const isEdit = Boolean(editingRuleId);
+      if (editingRuleId) state.rules = state.rules.map(r => r.id === editingRuleId ? { ...r, title, text } : r);
+      else state.rules.push({ id: "r_" + Date.now(), title, text });
+      editingRuleId = null; document.getElementById("ruleTitle").value = ""; document.getElementById("ruleText").value = "";
+      document.getElementById("btnCancelRuleEdit").style.display = "none";
+      await persistCloud(isEdit ? "Regra atualizada e salva!" : "Regra salva!");
+    };
+    document.getElementById("btnCancelRuleEdit").onclick = () => {
+      editingRuleId = null; document.getElementById("ruleTitle").value = ""; document.getElementById("ruleText").value = "";
+      document.getElementById("btnCancelRuleEdit").style.display = "none";
+    };
+
+    document.getElementById("btnSaveCare").onclick = async () => {
+      const title = document.getElementById("careTitle").value.trim();
+      const text = document.getElementById("careText").value.trim();
+      if (!title || !text) return;
+      const isEdit = Boolean(editingCareId);
+      if (editingCareId) state.care = state.care.map(c => c.id === editingCareId ? { ...c, title, text } : c);
+      else state.care.push({ id: "c_" + Date.now(), title, text });
+      editingCareId = null; document.getElementById("careTitle").value = ""; document.getElementById("careText").value = "";
+      document.getElementById("btnCancelCareEdit").style.display = "none";
+      await persistCloud(isEdit ? "Cuidado atualizado e salvo!" : "Cuidado salvo!");
+    };
+    document.getElementById("btnCancelCareEdit").onclick = () => {
+      editingCareId = null; document.getElementById("careTitle").value = ""; document.getElementById("careText").value = "";
+      document.getElementById("btnCancelCareEdit").style.display = "none";
+    };
+
+    onSnapshot(catalogRef, snap => {
+      if (snap.exists()) {
+        state = normalizeState(snap.data());
+        saveCache();
+        document.getElementById("syncStatus").textContent = "Nuvem ao vivo";
+      } else if (currentUser) {
+        setDoc(catalogRef, state);
+      }
+      renderAll();
+    }, () => {
+      document.getElementById("syncStatus").textContent = "Offline (cache)";
+      renderAll();
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
